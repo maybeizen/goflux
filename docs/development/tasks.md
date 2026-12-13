@@ -17,39 +17,46 @@
 | `P2A-GW` | P2 | Lead / Integrator | `6d71151` | `dev` (root) | `model/gateway.go`, `rest/gateway*`, `gateway/*`, `docs/gateway/overview.md`, `examples/gateway/main.go` | `P1B-REST` | `INTEGRATED` | `f02236f`..`0bba7b9` |
 | `P2B-CLIENT` | P2 | Lead / Integrator | `0bba7b9` | `dev` (root) | `docs/adr/0007*`, `model/{guild,role,member}*`, `events/*`, `client.go`, `config.go`, `errors.go`, `handlers.go`, `rest_methods.go`, `integration_test.go`, `examples/*`, `docs/events/overview.md` | `P2A-GW` | `INTEGRATED` | `b034667`..`f63bb8e` |
 | `P3A-ADMIN` | P3 | Lead / Integrator | `f63bb8e` | `dev` (root) | `model/{permission,guild,member,role,ban,auditlog}*`, `rest/{audit_reason,guilds,members,roles,bans,auditlog}*`, `permissions/*`, `guilds.go`, `examples/*`, `docs/permissions/overview.md` | `P2B-CLIENT` | `INTEGRATED` | `3f43a01`..`3f36946` |
-| `P3B-MODELS` | P3 | Lead / Integrator | `3f36946` | `dev` (root) | `model/{webhook,sticker,emoji,invite,community_test}.go` | `P3A-ADMIN` | `INTEGRATED` | `63952e3` |
-| `P3B-WEBHOOKS` | P3 | Lead / Integrator | `63952e3` | `dev` (root) | `rest/{client,multipart,webhooks,webhooks_test}.go` | `P3B-MODELS` | `INTEGRATED` | `7075ae6`, `dd4a967` |
-| `P3B-COMMUNITY` | P3 | Lead / Integrator | `7075ae6` | `dev` (root) | `rest/{invites,emojis,stickers,community_test}.go`, `assets/{urls,image,assets_test}.go` | `P3B-WEBHOOKS` | `INTEGRATED` | `7e72069`, `a48afd6`, `dd4a967` |
-| `P3B-CLIENT-DOCS` | P3 | Lead / Integrator | `a48afd6` | `dev` (root) | `community.go`, `community_test.go`, `events/{community,registry,models_registry_test}.go`, `examples/{webhook-send,webhook-embeds,webhook-attachments,webhook-management,invites,emojis,stickers,assets}/main.go`, `docs/webhooks/overview.md`, `Makefile`, `docs/api/coverage.*` | `P3B-COMMUNITY` | `INTEGRATED` | `f030882`, `5d1a230`, `dd4a967` |
-| `P3C-CONSOLIDATE` | P3 | Unassigned | — | worktree TBD | Remaining verified bot-accessible REST endpoints (threads, polls, pins/ack, discovery, etc.) and full REST API consolidation | `P3B-CLIENT-DOCS` | `READY` | — |
+| `P3B-COMMUNITY` | P3 | Lead / Integrator | `3f36946` | `dev` (root) | `model/{webhook,sticker,emoji,invite}*`, `rest/{client,multipart,webhooks,invites,emojis,stickers}*`, `assets/*`, `community.go`, `events/community.go`, `examples/*`, `docs/webhooks/overview.md` | `P3A-ADMIN` | `INTEGRATED` | `63952e3`..`fa208ea` |
+| `P3C-THREADS` | P3 | Lead / Integrator | `fa208ea` | `dev` (root) | `model/thread.go`, `rest/threads.go`, `rest/threads_test.go`, `events/thread.go`, `events/registry.go`, `events/models_registry_test.go` | `P3B-COMMUNITY` | `INTEGRATED` | `75a222d` |
+| `P3C-RESOURCES` | P3 | Lead / Integrator | `75a222d` | `dev` (root) | `model/resources.go`, `rest/users.go`, `rest/polls_channels.go`, `rest/stages_discovery.go`, `rest/resources_test.go` | `P3C-THREADS` | `INTEGRATED` | `4548352` |
+| `P3C-CONSOLIDATE` | P3 | Lead / Integrator | `4548352` | `dev` (root) | `rest/bench_test.go`, `examples/{threads,bot-metadata,api-errors}/main.go`, `README.md`, `docs/api/coverage.*` | `P3C-RESOURCES` | `INTEGRATED` | `f98387a` |
+| `P4A-STATE-CACHE` | P4 | Unassigned | — | worktree TBD | Optional, concurrency-safe, bounded resource caching and state management (`state/`) | `P3C-CONSOLIDATE` | `READY` | — |
 
-## Phase 3B Verification Evidence (`2026-12-13`)
+## Phase 3C Verification Evidence (`2026-12-13`)
 
 - **Go toolchain:** `go version go1.27.5 linux/amd64`
-- **Dependencies:** No new external dependencies added in Phase 3B (stdlib only; `github.com/coder/websocket@v1.8.16` and `github.com/klauspost/compress@v1.20.5` unchanged).
-- **Independent second-agent review:** Completed (`research` subagent `43c94307`) on `model/`, `rest/`, `assets/`, `community.go`, and `events/`. Identified 1 HIGH (unredacted webhook token in `*url.Error` on cancellation/timeout/insecure-redirect), 1 MEDIUM (`ParseWebhookURL` prefix path traversal and percent-encoded `?`/`#`), 3 LOW (`ParsedWebhookURL.GoString()`, percent-encoded token redaction in `redactWith`, `ForceQuery` clearing in `assets.NewBuilder`), and 1 NOTE (`get_invite` status in coverage matrix) — all fixed and regression-tested in `dd4a967`.
+- **Pinned Fluxer API Baseline:** OpenAPI 3.1.0 (`X-Fluxer-Version: 2026.1212.230836`, SHA-256 `2b553951720ec30b23056e71f77a739e5ebfa82710321ecdd7d1d8e9e00dd8a6`).
+- **Dependencies:** No new external dependencies added in Phase 3C (stdlib only; `github.com/coder/websocket@v1.8.16` and `github.com/klauspost/compress@v1.20.5` unchanged).
 - **`make check` + `make lint` + `make vuln`:** exit `0`
-  - `gofmt -l`, `go mod verify`, `go build ./...`, `go vet ./...`: clean (all 27 examples compile)
+  - `gofmt -l`, `go mod verify`, `go build ./...`, `go vet ./...`: clean (all 30 examples compile)
   - `tools/covercheck` (exact integer counters):
     - `github.com/maybeizen/goflux`: `554/554` statements `[PASS]`
     - `github.com/maybeizen/goflux/assets`: `65/65` statements `[PASS]`
     - `github.com/maybeizen/goflux/discovery`: `127/127` statements `[PASS]`
-    - `github.com/maybeizen/goflux/events`: `303/303` statements `[PASS]`
+    - `github.com/maybeizen/goflux/events`: `321/321` statements `[PASS]`
     - `github.com/maybeizen/goflux/gateway`: `547/547` statements `[PASS]`
     - `github.com/maybeizen/goflux/internal/clock`: `10/10` statements `[PASS]`
     - `github.com/maybeizen/goflux/internal/ratelimit`: `123/123` statements `[PASS]`
     - `github.com/maybeizen/goflux/model`: `161/161` statements `[PASS]`
     - `github.com/maybeizen/goflux/permissions`: `93/93` statements `[PASS]`
-    - `github.com/maybeizen/goflux/rest`: `1026/1026` statements `[PASS]`
-    - **`TOTAL PRODUCTION: 3009/3009 statements`**
+    - `github.com/maybeizen/goflux/rest`: `1321/1321` statements `[PASS]`
+    - **`TOTAL PRODUCTION: 3322/3322 statements`**
   - `go test -race -count=1 ./...`: `PASS` across all 11 test packages
-  - Fuzz smoke targets: all 10 fuzzers including `FuzzParseWebhookURL` (`102,427` execs) — `PASS`
+  - Fuzz smoke targets: all 10 fuzzers `PASS`
   - `staticcheck@v0.8.2`: `0 issues`; `golangci-lint@v2.16.0`: `0 issues.`; `govulncheck@v1.11.0`: `No vulnerabilities found.`
-- **API & Event Coverage:**
-  - Bot-accessible REST inventory: `76 / 153` operations implemented and tested offline (`docs/api/coverage.md`, `docs/api/coverage.json`).
-  - Webhook-token-authenticated REST operations (tracked separately): `7` operations (`get/update/delete_webhook_with_token`, `execute_webhook`, `get/edit/delete_webhook_message`) implemented and tested offline.
-  - Gateway: `10 / 18` opcodes and `33 / 68` dispatch events implemented and tested offline.
+- **REST Performance Baseline (`go test -bench=. -benchmem -run='^$' ./rest`, `linux/amd64`, Intel i5-1135G7):**
+  - `BenchmarkRESTCurrentUser-8`: `36,134 ns/op`, `7,793 B/op`, `91 allocs/op`
+  - `BenchmarkRESTChannelMessageSend-8`: `44,645 ns/op`, `9,625 B/op`, `113 allocs/op`
+  - `BenchmarkParseWebhookURL-8`: `1,200 ns/op`, `560 B/op`, `11 allocs/op`
+  - `BenchmarkSnowflakeAndPermissionsJSON-8`: `2,074 ns/op`, `240 B/op`, `10 allocs/op`
+  - `BenchmarkAPIErrorDecode-8`: `413.6 ns/op`, `80 B/op`, `1 allocs/op`
+  - `BenchmarkWebhookExecuteWithFile-8`: `66,256 ns/op`, `11,519 B/op`, `149 allocs/op`
+- **Consolidated API Coverage:**
+  - In-scope bot-accessible REST inventory: `111 / 140` (`79.3%`) implemented & tested offline; `29` specialized/advanced endpoints remain `planned`; `13` user-client/sudo-only endpoints explicitly classified `out_of_scope`.
+  - Webhook-token REST operations (tracked separately): `7 / 7` core operations implemented & tested offline.
+  - Gateway: `10 / 18` opcodes and `39 / 68` dispatch events implemented & tested offline.
 
-## Recommended Next Milestone (Phase 3C)
+## Recommended Next Milestone (Phase 4A)
 
-- **`P3C-CONSOLIDATE`:** Audit remaining verified bot-accessible REST endpoints (threads, polls, guild discovery/categories, remaining user/channel helpers), reconcile models against OpenAPI schemas, and consolidate REST API coverage before Phase 4 (caching/sharding).
+- **`P4A-STATE-CACHE`:** Optional, concurrency-safe, bounded resource caching (`state/`) decoupled from `goflux.Client` so lightweight bots can continue running with zero cache overhead.
