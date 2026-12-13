@@ -61,3 +61,10 @@ type Reaction struct {
 	Count int32         `json:"count"`
 	Me    bool          `json:"me"`
 }
+
+// ListReactionUsersParams configures pagination for
+// GET /v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}.
+type ListReactionUsersParams struct {
+	Limit int
+	After Snowflake
+}
