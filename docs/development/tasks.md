@@ -16,36 +16,40 @@
 | `P1B-REST` | P1 | Lead / Integrator | `308a859` | `dev` (root) | `model/*`, `rest/{multipart,messages,channels,invites,reactions}*`, `examples/{messaging,attachments}/*` | `P1A-REST` | `INTEGRATED` | `02a5d1b`..`6d71151` |
 | `P2A-GW` | P2 | Lead / Integrator | `6d71151` | `dev` (root) | `model/gateway.go`, `rest/gateway*`, `gateway/*`, `docs/gateway/overview.md`, `examples/gateway/main.go` | `P1B-REST` | `INTEGRATED` | `f02236f`..`0bba7b9` |
 | `P2B-CLIENT` | P2 | Lead / Integrator | `0bba7b9` | `dev` (root) | `docs/adr/0007*`, `model/{guild,role,member}*`, `events/*`, `client.go`, `config.go`, `errors.go`, `handlers.go`, `rest_methods.go`, `integration_test.go`, `examples/*`, `docs/events/overview.md` | `P2A-GW` | `INTEGRATED` | `b034667`..`f63bb8e` |
-| `P3A-MODELS` | P3 | Lead / Integrator | `f63bb8e` | `dev` (root) | `model/{permission,guild,member,role,ban,auditlog,guild_test}.go` | `P2B-CLIENT` | `INTEGRATED` | `3f43a01` |
-| `P3A-REST-GM` | P3 | Lead / Integrator | `3f43a01` | `dev` (root) | `rest/{audit_reason,client,guilds,members,guilds_members_test}.go` | `P3A-MODELS` | `INTEGRATED` | `57faa09`, `e2b8d35` |
-| `P3A-REST-RM` | P3 | Lead / Integrator | `57faa09` | `dev` (root) | `rest/{roles,bans,auditlog,roles_moderation_test}.go` | `P3A-REST-GM` | `INTEGRATED` | `5e2c422` |
-| `P3A-PERMS` | P3 | Lead / Integrator | `5e2c422` | `dev` (root) | `permissions/{calculate,hierarchy,permissions_test}.go` | `P3A-MODELS` | `INTEGRATED` | `b99b1d6`, `e2b8d35` |
-| `P3A-CLIENT-DOCS` | P3 | Lead / Integrator | `b99b1d6` | `dev` (root) | `guilds.go`, `guilds_test.go`, `events/{guild,registry,models_registry_test}.go`, `examples/{guild-info,member-pagination,role-management,permission-checks,effective-permissions,audit-logs,moderation}/main.go`, `docs/permissions/overview.md`, `Makefile`, `docs/api/coverage.*` | `P3A-REST-RM`, `P3A-PERMS` | `INTEGRATED` | `424c6d4`, `621494e`, `e2b8d35` |
-| `P3B-COMMUNITY` | P3 | Unassigned | — | worktree TBD | Webhooks, invites, emojis, stickers, and additional verified community REST endpoints | `P3A-CLIENT-DOCS` | `READY` | — |
+| `P3A-ADMIN` | P3 | Lead / Integrator | `f63bb8e` | `dev` (root) | `model/{permission,guild,member,role,ban,auditlog}*`, `rest/{audit_reason,guilds,members,roles,bans,auditlog}*`, `permissions/*`, `guilds.go`, `examples/*`, `docs/permissions/overview.md` | `P2B-CLIENT` | `INTEGRATED` | `3f43a01`..`3f36946` |
+| `P3B-MODELS` | P3 | Lead / Integrator | `3f36946` | `dev` (root) | `model/{webhook,sticker,emoji,invite,community_test}.go` | `P3A-ADMIN` | `INTEGRATED` | `63952e3` |
+| `P3B-WEBHOOKS` | P3 | Lead / Integrator | `63952e3` | `dev` (root) | `rest/{client,multipart,webhooks,webhooks_test}.go` | `P3B-MODELS` | `INTEGRATED` | `7075ae6`, `dd4a967` |
+| `P3B-COMMUNITY` | P3 | Lead / Integrator | `7075ae6` | `dev` (root) | `rest/{invites,emojis,stickers,community_test}.go`, `assets/{urls,image,assets_test}.go` | `P3B-WEBHOOKS` | `INTEGRATED` | `7e72069`, `a48afd6`, `dd4a967` |
+| `P3B-CLIENT-DOCS` | P3 | Lead / Integrator | `a48afd6` | `dev` (root) | `community.go`, `community_test.go`, `events/{community,registry,models_registry_test}.go`, `examples/{webhook-send,webhook-embeds,webhook-attachments,webhook-management,invites,emojis,stickers,assets}/main.go`, `docs/webhooks/overview.md`, `Makefile`, `docs/api/coverage.*` | `P3B-COMMUNITY` | `INTEGRATED` | `f030882`, `5d1a230`, `dd4a967` |
+| `P3C-CONSOLIDATE` | P3 | Unassigned | — | worktree TBD | Remaining verified bot-accessible REST endpoints (threads, polls, pins/ack, discovery, etc.) and full REST API consolidation | `P3B-CLIENT-DOCS` | `READY` | — |
 
-## Phase 3A Verification Evidence (`2026-12-13`)
+## Phase 3B Verification Evidence (`2026-12-13`)
 
 - **Go toolchain:** `go version go1.27.5 linux/amd64`
-- **Dependencies:** No new external dependencies added in Phase 3A (stdlib only; `github.com/coder/websocket@v1.8.16` and `github.com/klauspost/compress@v1.20.5` unchanged).
-- **Independent second-agent review:** Completed (`research` subagent `861a2812`) on `model/`, `rest/`, `permissions/`, `guilds.go`, and `events/`. **Zero Critical/High/Medium findings**; 3 Low edge-case findings (checking stalled pagination before callback invocation, excluding `@everyone` in `CanManageRole`/`CanManageMember`, preserving top-level `OnlineCount` in `GuildCreate.UnmarshalJSON`) + 1 defense-in-depth Note (stripping `X-Audit-Log-Reason` on cross-origin redirects) — all resolved in `e2b8d35`.
+- **Dependencies:** No new external dependencies added in Phase 3B (stdlib only; `github.com/coder/websocket@v1.8.16` and `github.com/klauspost/compress@v1.20.5` unchanged).
+- **Independent second-agent review:** Completed (`research` subagent `43c94307`) on `model/`, `rest/`, `assets/`, `community.go`, and `events/`. Identified 1 HIGH (unredacted webhook token in `*url.Error` on cancellation/timeout/insecure-redirect), 1 MEDIUM (`ParseWebhookURL` prefix path traversal and percent-encoded `?`/`#`), 3 LOW (`ParsedWebhookURL.GoString()`, percent-encoded token redaction in `redactWith`, `ForceQuery` clearing in `assets.NewBuilder`), and 1 NOTE (`get_invite` status in coverage matrix) — all fixed and regression-tested in `dd4a967`.
 - **`make check` + `make lint` + `make vuln`:** exit `0`
-  - `gofmt -l`, `go mod verify`, `go build ./...`, `go vet ./...`: clean (all 19 examples compile)
+  - `gofmt -l`, `go mod verify`, `go build ./...`, `go vet ./...`: clean (all 27 examples compile)
   - `tools/covercheck` (exact integer counters):
-    - `github.com/maybeizen/goflux`: `478/478` statements `[PASS]`
+    - `github.com/maybeizen/goflux`: `554/554` statements `[PASS]`
+    - `github.com/maybeizen/goflux/assets`: `65/65` statements `[PASS]`
     - `github.com/maybeizen/goflux/discovery`: `127/127` statements `[PASS]`
-    - `github.com/maybeizen/goflux/events`: `288/288` statements `[PASS]`
+    - `github.com/maybeizen/goflux/events`: `303/303` statements `[PASS]`
     - `github.com/maybeizen/goflux/gateway`: `547/547` statements `[PASS]`
     - `github.com/maybeizen/goflux/internal/clock`: `10/10` statements `[PASS]`
     - `github.com/maybeizen/goflux/internal/ratelimit`: `123/123` statements `[PASS]`
-    - `github.com/maybeizen/goflux/model`: `151/151` statements `[PASS]`
+    - `github.com/maybeizen/goflux/model`: `161/161` statements `[PASS]`
     - `github.com/maybeizen/goflux/permissions`: `93/93` statements `[PASS]`
-    - `github.com/maybeizen/goflux/rest`: `725/725` statements `[PASS]`
-    - **`TOTAL PRODUCTION: 2542/2542 statements`**
-  - `go test -race -count=1 ./...` & `go test -race -count=30 ./gateway`: `PASS`
-  - Fuzz smoke targets: all 9 fuzzers including `FuzzAuditLogDecode` (`343,522` execs) and `FuzzPermissions` (`362,671` execs) — `PASS`
+    - `github.com/maybeizen/goflux/rest`: `1026/1026` statements `[PASS]`
+    - **`TOTAL PRODUCTION: 3009/3009 statements`**
+  - `go test -race -count=1 ./...`: `PASS` across all 11 test packages
+  - Fuzz smoke targets: all 10 fuzzers including `FuzzParseWebhookURL` (`102,427` execs) — `PASS`
   - `staticcheck@v0.8.2`: `0 issues`; `golangci-lint@v2.16.0`: `0 issues.`; `govulncheck@v1.11.0`: `No vulnerabilities found.`
-- **API & Event Coverage:** `55 / 153` bot-applicable REST operations, `10 / 18` Gateway opcodes, and `28 / 68` Gateway dispatch events implemented and verified offline (`docs/api/coverage.md`, `docs/api/coverage.json`).
+- **API & Event Coverage:**
+  - Bot-accessible REST inventory: `76 / 153` operations implemented and tested offline (`docs/api/coverage.md`, `docs/api/coverage.json`).
+  - Webhook-token-authenticated REST operations (tracked separately): `7` operations (`get/update/delete_webhook_with_token`, `execute_webhook`, `get/edit/delete_webhook_message`) implemented and tested offline.
+  - Gateway: `10 / 18` opcodes and `33 / 68` dispatch events implemented and tested offline.
 
-## Recommended Next Milestone (Phase 3B)
+## Recommended Next Milestone (Phase 3C)
 
-- **`P3B-COMMUNITY`:** Verified bot-accessible webhooks, guild invites, emojis, and stickers REST endpoints + models, examples, and coverage matrix updates.
+- **`P3C-CONSOLIDATE`:** Audit remaining verified bot-accessible REST endpoints (threads, polls, guild discovery/categories, remaining user/channel helpers), reconcile models against OpenAPI schemas, and consolidate REST API coverage before Phase 4 (caching/sharding).
