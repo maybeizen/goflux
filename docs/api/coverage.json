@@ -2330,9 +2330,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event READY",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.Ready",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2345,9 +2345,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event RESUMED",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.Resumed",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2375,9 +2375,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event USER_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.UserUpdate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2390,9 +2390,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_CREATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildCreate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2420,9 +2420,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildUpdate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2435,9 +2435,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_DELETE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildDelete",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2465,9 +2465,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_ROLE_CREATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildRoleCreate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2480,9 +2480,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_ROLE_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildRoleUpdate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2510,9 +2510,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_ROLE_DELETE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildRoleDelete",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2555,9 +2555,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event CHANNEL_CREATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ChannelCreate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2570,9 +2570,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event CHANNEL_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ChannelUpdate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2600,9 +2600,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event CHANNEL_DELETE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ChannelDelete",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2810,9 +2810,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_MEMBER_ADD",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildMemberAdd",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2825,9 +2825,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_MEMBER_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildMemberUpdate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2840,9 +2840,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_MEMBER_REMOVE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildMemberRemove",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2930,9 +2930,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event PRESENCE_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.PresenceUpdate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2960,9 +2960,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event MESSAGE_CREATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.MessageCreate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2975,9 +2975,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event MESSAGE_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.MessageUpdate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2990,9 +2990,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event MESSAGE_DELETE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.MessageDelete",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -3005,9 +3005,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event MESSAGE_DELETE_BULK",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.MessageDeleteBulk",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -3020,9 +3020,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_ADD",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.MessageReactionAdd",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -3050,9 +3050,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.MessageReactionRemove",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -3065,9 +3065,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE_ALL",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.MessageReactionRemoveAll",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -3080,9 +3080,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE_EMOJI",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.MessageReactionRemoveEmoji",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -3155,9 +3155,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event TYPING_START",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.TypingStart",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -3170,9 +3170,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event CHANNEL_PINS_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ChannelPinsUpdate",
+      "test": "events/models_registry_test.go + client_test.go + integration_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {

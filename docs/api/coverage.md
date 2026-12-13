@@ -210,25 +210,25 @@ Status values: `unsupported`, `unknown`, `planned`, `implemented`, `tested`.
 
 | Op / Type | Direction | Required Fields | Semantics | Model | Test | Status | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `0 / READY` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event READY | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / RESUMED` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event RESUMED | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / READY` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event READY | `events.Ready` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / RESUMED` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event RESUMED | `events.Resumed` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / RATE_LIMITED` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event RATE_LIMITED | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / USER_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event USER_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_CREATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / USER_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event USER_UPDATE | `events.UserUpdate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_CREATE | `events.GuildCreate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_SYNC` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_SYNC | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_DELETE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_DELETE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_UPDATE | `events.GuildUpdate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_DELETE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_DELETE | `events.GuildDelete` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_HEALTH_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_HEALTH_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_ROLE_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_ROLE_CREATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_ROLE_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_ROLE_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_ROLE_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_ROLE_CREATE | `events.GuildRoleCreate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_ROLE_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_ROLE_UPDATE | `events.GuildRoleUpdate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_ROLE_UPDATE_BULK` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_ROLE_UPDATE_BULK | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_ROLE_DELETE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_ROLE_DELETE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_ROLE_DELETE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_ROLE_DELETE | `events.GuildRoleDelete` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_EMOJIS_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_EMOJIS_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_STICKERS_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_STICKERS_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / CHANNEL_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_CREATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / CHANNEL_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / CHANNEL_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_CREATE | `events.ChannelCreate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / CHANNEL_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_UPDATE | `events.ChannelUpdate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / CHANNEL_UPDATE_BULK` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_UPDATE_BULK | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / CHANNEL_DELETE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_DELETE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / CHANNEL_DELETE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_DELETE | `events.ChannelDelete` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / CHANNEL_RECIPIENT_ADD` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_RECIPIENT_ADD | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / CHANNEL_RECIPIENT_REMOVE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_RECIPIENT_REMOVE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / WEBHOOKS_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event WEBHOOKS_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
@@ -242,31 +242,31 @@ Status values: `unsupported`, `unknown`, `planned`, `implemented`, `tested`.
 | `0 / THREAD_MEMBERS_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event THREAD_MEMBERS_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / THREAD_MEMBER_LIST_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event THREAD_MEMBER_LIST_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / FORUM_UNREADS` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event FORUM_UNREADS | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_MEMBER_ADD` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_MEMBER_ADD | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_MEMBER_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_MEMBER_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / GUILD_MEMBER_REMOVE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_MEMBER_REMOVE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_MEMBER_ADD` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_MEMBER_ADD | `events.GuildMemberAdd` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_MEMBER_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_MEMBER_UPDATE | `events.GuildMemberUpdate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / GUILD_MEMBER_REMOVE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_MEMBER_REMOVE | `events.GuildMemberRemove` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_MEMBERS_CHUNK` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_MEMBERS_CHUNK | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_MEMBER_LIST_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_MEMBER_LIST_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_AUDIT_LOG_ENTRY_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_AUDIT_LOG_ENTRY_CREATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_BAN_ADD` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_BAN_ADD | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / GUILD_BAN_REMOVE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event GUILD_BAN_REMOVE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / PRESENCE_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event PRESENCE_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / PRESENCE_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event PRESENCE_UPDATE | `events.PresenceUpdate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / PASSIVE_UPDATES` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event PASSIVE_UPDATES | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / MESSAGE_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_CREATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / MESSAGE_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / MESSAGE_DELETE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_DELETE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / MESSAGE_DELETE_BULK` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_DELETE_BULK | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / MESSAGE_REACTION_ADD` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_ADD | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / MESSAGE_CREATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_CREATE | `events.MessageCreate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / MESSAGE_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_UPDATE | `events.MessageUpdate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / MESSAGE_DELETE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_DELETE | `events.MessageDelete` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / MESSAGE_DELETE_BULK` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_DELETE_BULK | `events.MessageDeleteBulk` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / MESSAGE_REACTION_ADD` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_ADD | `events.MessageReactionAdd` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / MESSAGE_REACTION_ADD_MANY` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_ADD_MANY | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / MESSAGE_REACTION_REMOVE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / MESSAGE_REACTION_REMOVE_ALL` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE_ALL | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / MESSAGE_REACTION_REMOVE_EMOJI` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE_EMOJI | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / MESSAGE_REACTION_REMOVE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE | `events.MessageReactionRemove` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / MESSAGE_REACTION_REMOVE_ALL` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE_ALL | `events.MessageReactionRemoveAll` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / MESSAGE_REACTION_REMOVE_EMOJI` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE_EMOJI | `events.MessageReactionRemoveEmoji` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / MESSAGE_POLL_VOTE_ADD` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_POLL_VOTE_ADD | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / MESSAGE_POLL_VOTE_REMOVE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_POLL_VOTE_REMOVE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / MESSAGE_POLL_VOTE_ADD_MANY` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_POLL_VOTE_ADD_MANY | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / MESSAGE_POLL_VOTE_REMOVE_MANY` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event MESSAGE_POLL_VOTE_REMOVE_MANY | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / TYPING_START` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event TYPING_START | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `0 / CHANNEL_PINS_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_PINS_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / TYPING_START` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event TYPING_START | `events.TypingStart` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `0 / CHANNEL_PINS_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event CHANNEL_PINS_UPDATE | `events.ChannelPinsUpdate` | events/models_registry_test.go (offline) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / VOICE_STATE_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event VOICE_STATE_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / VOICE_SERVER_UPDATE` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event VOICE_SERVER_UPDATE | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
 | `0 / VOICE_JOIN_QUEUED` | `S->C` | `op`, `t`, `d` | Fluxer Gateway dispatch event VOICE_JOIN_QUEUED | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
