@@ -306,7 +306,36 @@ func BuildGatewayURL(rawURL string, version int, compress bool, allowInsecure bo
 	if compress {
 		q.Set("compress", "zstd-stream")
 		q.Set("stream", "1")
+	} else {
+		q.Del("compress")
+		q.Del("stream")
 	}
 	u.RawQuery = q.Encode()
 	return u.String(), nil
+}
+
+// isTrustedResumeURL verifies that a server-supplied resume_gateway_url is a
+// valid WebSocket URL that does not downgrade wss:// to ws:// and remains on
+// the same host as the configured GatewayURL.
+func isTrustedResumeURL(baseRaw, resumeRaw string, allowInsecure bool) bool {
+	baseU, err := url.Parse(strings.TrimSpace(baseRaw))
+	if err != nil {
+		return false
+	}
+	resU, err := url.Parse(strings.TrimSpace(resumeRaw))
+	if err != nil || resU.Host == "" || resU.User != nil || resU.Fragment != "" {
+		return false
+	}
+	baseScheme := strings.ToLower(baseU.Scheme)
+	resScheme := strings.ToLower(resU.Scheme)
+	if baseScheme == "wss" && resScheme != "wss" {
+		return false
+	}
+	if resScheme == "ws" && !allowInsecure {
+		return false
+	}
+	if resScheme != "wss" && resScheme != "ws" {
+		return false
+	}
+	return strings.EqualFold(baseU.Host, resU.Host)
 }

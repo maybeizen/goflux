@@ -158,19 +158,48 @@ func TestSessionStateAndStrings(t *testing.T) {
 		t.Fatal("initial resumeInfo must be false")
 	}
 
-	ss.advanceSeq(nil)
+	ss.advanceSeq("", nil)
 	s1 := int64(5)
-	ss.advanceSeq(&s1)
+	ss.advanceSeq("", &s1)
 	sOld := int64(3)
-	ss.advanceSeq(&sOld)
+	ss.advanceSeq("", &sOld)
 	if ss.heartbeatSeq() != int64(5) {
 		t.Fatalf("heartbeatSeq = %v, want 5", ss.heartbeatSeq())
 	}
 
-	ss.setReady("sess-1", "wss://resume.example")
+	ss.setReady("sess-1", "wss://gw.example/resume")
+	// Stale sessionID cannot advance current session's sequence.
+	sStale := int64(999)
+	ss.advanceSeq("sess-old", &sStale)
+	if ss.heartbeatSeq() != int64(5) {
+		t.Fatalf("stale session overwrote heartbeatSeq: %v", ss.heartbeatSeq())
+	}
 	sid, rurl, seq, ok := ss.resumeInfo()
-	if !ok || sid != "sess-1" || rurl != "wss://resume.example" || seq != 5 {
+	if !ok || sid != "sess-1" || rurl != "wss://gw.example/resume" || seq != 5 {
 		t.Fatalf("resumeInfo = (%q, %q, %d, %v)", sid, rurl, seq, ok)
+	}
+
+	// isTrustedResumeURL boundary checks.
+	if !isTrustedResumeURL("wss://gw.example", "wss://gw.example/resume?r=1", false) {
+		t.Fatal("same-host wss resume URL should be trusted")
+	}
+	if isTrustedResumeURL("://bad", "wss://gw.example", false) {
+		t.Fatal("invalid base URL should return false")
+	}
+	if isTrustedResumeURL("wss://gw.example", "wss://attacker.example", false) {
+		t.Fatal("cross-host resume URL must be rejected")
+	}
+	if isTrustedResumeURL("wss://gw.example", "ws://gw.example", true) {
+		t.Fatal("wss->ws downgrade resume URL must be rejected even when allowInsecure=true")
+	}
+	if isTrustedResumeURL("ws://gw.example", "ws://gw.example/r", false) {
+		t.Fatal("ws resume URL must be rejected when allowInsecure=false")
+	}
+	if isTrustedResumeURL("ws://gw.example", "ftp://gw.example", true) {
+		t.Fatal("non-ws scheme must be rejected")
+	}
+	if isTrustedResumeURL("wss://gw.example", "wss://user@gw.example", false) {
+		t.Fatal("userinfo in resume URL must be rejected")
 	}
 
 	t0 := time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC)

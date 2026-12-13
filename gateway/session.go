@@ -121,14 +121,15 @@ func (s *sessionState) clearSession() {
 	s.mu.Unlock()
 }
 
-// advanceSeq records a newly processed Dispatch sequence number. Nil or
-// non-advancing values never overwrite a valid higher sequence.
-func (s *sessionState) advanceSeq(seq *int64) {
+// advanceSeq records a newly processed Dispatch sequence number for the active
+// session. Nil, non-advancing, or stale-session values never overwrite the
+// current session's acknowledged sequence.
+func (s *sessionState) advanceSeq(sessionID string, seq *int64) {
 	if seq == nil {
 		return
 	}
 	s.mu.Lock()
-	if !s.hasSeq || *seq > s.ackedSeq {
+	if (sessionID == "" || s.sessionID == sessionID) && (!s.hasSeq || *seq > s.ackedSeq) {
 		s.ackedSeq = *seq
 		s.hasSeq = true
 	}

@@ -115,9 +115,11 @@ func (c *Client) Close() error {
 	<-doneCh
 
 	c.mu.Lock()
-	c.open = false
+	if c.doneCh == doneCh {
+		c.open = false
+		c.state.setState(StateDisconnected)
+	}
 	c.mu.Unlock()
-	c.state.setState(StateDisconnected)
 	return nil
 }
 
@@ -200,9 +202,9 @@ func (c *Client) runDispatchWorker(ctx context.Context, ch <-chan DispatchEvent,
 				return
 			}
 			c.invokeDispatchHandler(ctx, ev)
-			// Advance acknowledged sequence ONLY after consumer processing so
-			// Fluxer's server replay buffer is not pruned prematurely.
-			c.state.advanceSeq(ev.Seq)
+			// Advance acknowledged sequence ONLY after consumer processing and
+			// only if the event still belongs to the active session.
+			c.state.advanceSeq(ev.SessionID, ev.Seq)
 		}
 	}
 }
@@ -288,12 +290,18 @@ func classifyConnectionError(err error) RecoveryAction {
 	return ActionResume
 }
 
-func (c *Client) resolveTargetURL() (string, error) {
+func (c *Client) resolveTargetURL() string {
 	base := c.cfg.GatewayURL
 	if _, resumeURL, _, ok := c.state.resumeInfo(); ok && resumeURL != "" {
-		base = resumeURL
+		if isTrustedResumeURL(c.cfg.GatewayURL, resumeURL, c.cfg.AllowInsecureWS) {
+			base = resumeURL
+		} else {
+			c.reportError(fmt.Errorf("%w: ignoring untrusted resume_gateway_url", ErrInvalidURL))
+		}
 	}
-	return BuildGatewayURL(base, c.cfg.Version, c.cfg.Compress, c.cfg.AllowInsecureWS)
+	// Both c.cfg.GatewayURL and trusted resumeURL are already validated.
+	u, _ := BuildGatewayURL(base, c.cfg.Version, c.cfg.Compress, c.cfg.AllowInsecureWS)
+	return u
 }
 
 func (c *Client) runSingleConnection(
@@ -304,10 +312,7 @@ func (c *Client) runSingleConnection(
 	gen := c.state.nextGeneration()
 	c.state.setState(StateConnecting)
 
-	targetURL, err := c.resolveTargetURL()
-	if err != nil {
-		return false, err
-	}
+	targetURL := c.resolveTargetURL()
 
 	dialCtx, dialCancel := context.WithTimeout(runCtx, c.cfg.DialTimeout)
 	conn, err := c.cfg.Dialer.Dial(dialCtx, targetURL)
@@ -336,10 +341,14 @@ func (c *Client) runSingleConnection(
 		if hbDone != nil {
 			<-hbDone
 		}
+		// Acquire activeWrite before clearing activeConn/activeCodec and
+		// closing codec so SendCommand cannot race with codec.Close().
+		c.activeWrite.Lock()
 		c.setActiveConn(nil, nil)
 		if codec != nil {
 			codec.Close()
 		}
+		c.activeWrite.Unlock()
 	}()
 
 	c.state.setState(StateHandshaking)
@@ -357,7 +366,7 @@ func (c *Client) runSingleConnection(
 	}
 
 	hbDone = make(chan struct{})
-	go c.runHeartbeat(connCtx, conn, codec, time.Duration(hello.HeartbeatInterval)*time.Millisecond, hbErrCh, hbDone)
+	go c.runHeartbeat(connCtx, connCancel, conn, codec, time.Duration(hello.HeartbeatInterval)*time.Millisecond, hbErrCh, hbDone)
 
 	if err := c.sendAuth(connCtx, conn, codec); err != nil {
 		return false, err
@@ -401,7 +410,8 @@ func (c *Client) runSingleConnection(
 			_ = json.Unmarshal(env.Data, &gwErr)
 			c.reportError(fmt.Errorf("gateway: server error %s: %s", gwErr.Code, gwErr.Message))
 		case OpcodeDispatch:
-			if env.Type == "READY" {
+			switch env.Type {
+			case "READY":
 				var ready ReadyData
 				if err := json.Unmarshal(env.Data, &ready); err != nil {
 					return reachedReady, fmt.Errorf("%w: decode READY: %w", ErrInvalidPayload, err)
@@ -409,18 +419,18 @@ func (c *Client) runSingleConnection(
 				c.state.setReady(ready.SessionID, ready.ResumeGatewayURL)
 				reachedReady = true
 				onReady()
-			} else if env.Type == "RESUMED" {
+			case "RESUMED":
 				c.state.setState(StateReady)
 				reachedReady = true
 				onReady()
 			}
 
+			snap := c.state.snapshot()
 			if c.cfg.DispatchHandler == nil {
-				c.state.advanceSeq(env.Seq)
+				c.state.advanceSeq(snap.SessionID, env.Seq)
 				continue
 			}
 
-			snap := c.state.snapshot()
 			ev := DispatchEvent{
 				Type:       env.Type,
 				Seq:        env.Seq,
@@ -476,6 +486,7 @@ func (c *Client) sendIdentify(ctx context.Context, conn Conn, codec *ZstdStreamC
 
 func (c *Client) runHeartbeat(
 	connCtx context.Context,
+	connCancel context.CancelFunc,
 	conn Conn,
 	codec *ZstdStreamCodec,
 	interval time.Duration,
@@ -489,11 +500,13 @@ func (c *Client) runHeartbeat(
 		}
 		if !c.state.markHeartbeatSent(c.cfg.Clock.Now()) {
 			hbErrCh <- ErrHeartbeatTimeout
+			connCancel()
 			_ = conn.Close(CloseUnknownError, "heartbeat timeout")
 			return
 		}
 		if err := c.writeCommand(connCtx, conn, codec, OpcodeHeartbeat, c.state.heartbeatSeq()); err != nil {
 			hbErrCh <- err
+			connCancel()
 			_ = conn.Close(CloseUnknownError, "heartbeat write failed")
 			return
 		}

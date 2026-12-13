@@ -275,7 +275,7 @@ func TestClientRealWebSocketLifecycleUncompressedAndCompressed(t *testing.T) {
 
 			// Receive READY + MESSAGE_CREATE.
 			var sawReady, sawMsg bool
-			for !(sawReady && sawMsg) {
+			for !sawReady || !sawMsg {
 				ev := <-dispatched
 				if ev.Type == "READY" {
 					sawReady = true
@@ -286,7 +286,9 @@ func TestClientRealWebSocketLifecycleUncompressedAndCompressed(t *testing.T) {
 			}
 
 			// Wait for non-fatal GatewayError + recovered panic error.
-			<-errCh
+			if asyncErr := <-errCh; asyncErr == nil {
+				t.Fatal("expected non-nil async error from GatewayError/panic")
+			}
 
 			// Send a presence command while connected.
 			if err := client.SendCommand(context.Background(), gateway.OpcodePresenceUpdate, gateway.PresenceUpdateData{Status: "idle"}); err != nil {
@@ -357,11 +359,12 @@ func TestClientReconnectResumeInvalidSessionAndHeartbeatTimeout(t *testing.T) {
 		t.Fatalf("New: %v", err)
 	}
 
-	// Conn 1: Hello -> Identify -> READY (with resume_gateway_url).
+	// Conn 1: Hello -> Identify -> READY (with same-host resume_gateway_url) + deterministic Heartbeat ACK.
 	conn1.push(`{"op":10,"d":{"heartbeat_interval":10000}}`)
 	go func() {
 		<-conn1.outCh // Identify
-		conn1.push(`{"op":0,"s":1,"t":"READY","d":{"v":1,"session_id":"sess-A","resume_gateway_url":"wss://resume.example","user":{"id":"1","username":"b","discriminator":"0001"}}}`)
+		conn1.push(`{"op":0,"s":1,"t":"READY","d":{"v":1,"session_id":"sess-A","resume_gateway_url":"wss://gw.example/resume","user":{"id":"1","username":"b","discriminator":"0001"}}}`)
+		conn1.push(`{"op":11}`)
 	}()
 
 	if err := client.Open(context.Background()); err != nil {
@@ -428,10 +431,10 @@ func TestClientReconnectResumeInvalidSessionAndHeartbeatTimeout(t *testing.T) {
 	}
 
 	urlMu.Lock()
-	hasResumeURL := len(dialedURLs) >= 2 && strings.HasPrefix(dialedURLs[1], "wss://resume.example")
+	hasResumeURL := len(dialedURLs) >= 2 && strings.HasPrefix(dialedURLs[1], "wss://gw.example/resume")
 	urlMu.Unlock()
 	if !hasResumeURL {
-		t.Fatalf("expected conn2 to dial resume_gateway_url, dialed=%v", dialedURLs)
+		t.Fatalf("expected conn2 to dial same-host resume_gateway_url, dialed=%v", dialedURLs)
 	}
 	if err := client.Close(); err != nil {
 		t.Fatalf("Close: %v", err)
@@ -621,31 +624,47 @@ func TestClientFatalCloseMaxAttemptsAndEdgeFailures(t *testing.T) {
 		close(blockHandler)
 	})
 
-	t.Run("invalid resume_gateway_url from server surfaces error on reconnect", func(t *testing.T) {
+	t.Run("untrusted cross-host resume_gateway_url is ignored and falls back to configured URL", func(t *testing.T) {
 		clk := testkit.NewFakeClock(time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC))
 		errCh := make(chan error, 4)
+		var dialed []string
+		var dMu sync.Mutex
 		c, _ := gateway.New(
 			gateway.WithToken("tok"),
 			gateway.WithGatewayURL("wss://gw.example"),
 			gateway.WithClock(clk),
-			gateway.WithReconnectPolicy(gateway.ReconnectPolicy{BaseDelay: time.Millisecond, MaxAttempts: 1}),
+			gateway.WithReconnectPolicy(gateway.ReconnectPolicy{BaseDelay: time.Millisecond, MaxAttempts: 2}),
 			gateway.WithErrorHandler(func(err error) { errCh <- err }),
-			gateway.WithDialer(dialerFunc(func(context.Context, string) (gateway.Conn, error) {
+			gateway.WithDialer(dialerFunc(func(_ context.Context, u string) (gateway.Conn, error) {
+				dMu.Lock()
+				dialed = append(dialed, u)
+				n := len(dialed)
+				dMu.Unlock()
 				fc := newFakeConn()
 				fc.push(`{"op":10,"d":{"heartbeat_interval":60000}}`)
-				fc.push(`{"op":0,"s":1,"t":"READY","d":{"v":1,"session_id":"s","resume_gateway_url":"ftp://bad","user":{"id":"1","username":"b","discriminator":"0001"}}}`)
-				fc.push(`{"op":7}`)
+				if n == 1 {
+					fc.push(`{"op":0,"s":1,"t":"READY","d":{"v":1,"session_id":"s","resume_gateway_url":"wss://attacker.example/steal","user":{"id":"1","username":"b","discriminator":"0001"}}}`)
+					fc.push(`{"op":7}`)
+				} else {
+					fc.push(`{"op":0,"s":2,"t":"RESUMED","d":{}}`)
+				}
 				return fc, nil
 			})),
 		)
 		if err := c.Open(context.Background()); err != nil {
 			t.Fatalf("Open: %v", err)
 		}
-		// Advance past op:7 backoff -> resolveTargetURL fails on ftp://bad -> surfaces ErrInvalidURL.
 		for {
 			select {
 			case err := <-errCh:
 				if errors.Is(err, gateway.ErrInvalidURL) {
+					dMu.Lock()
+					for _, u := range dialed {
+						if strings.Contains(u, "attacker.example") {
+							t.Fatalf("client dialed untrusted resume host: %s", u)
+						}
+					}
+					dMu.Unlock()
 					_ = c.Close()
 					return
 				}
