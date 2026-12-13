@@ -5,8 +5,8 @@
   "openapi_sha256": "2b553951720ec30b23056e71f77a739e5ebfa82710321ecdd7d1d8e9e00dd8a6",
   "summary": {
     "rest_bot_operations": 153,
-    "rest_implemented": 0,
-    "rest_tested": 0,
+    "rest_implemented": 4,
+    "rest_tested": 4,
     "gateway_opcodes": 18,
     "gateway_bot_events": 68,
     "gateway_implemented": 0,
@@ -20,10 +20,13 @@
       "tag": "Discovery",
       "auth": "none",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": [
+        "discovery.WellKnownDocument",
+        "discovery.ResolvedInstance"
+      ],
+      "sdk_method": "discovery.Resolver.Resolve",
+      "test": "discovery/discovery_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/http-api/instance/"
     },
     {
@@ -72,10 +75,12 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": [
+        "model.Channel"
+      ],
+      "sdk_method": "rest.Client.Channel",
+      "test": "rest/users_channels_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -215,10 +220,13 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": [
+        "model.CreateMessageParams",
+        "model.Message"
+      ],
+      "sdk_method": "rest.Client.ChannelMessageSend",
+      "test": "rest/messages_test.go (offline httptest; Phase 1A text subset)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1801,10 +1809,12 @@
       "tag": "Users",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": [
+        "model.User"
+      ],
+      "sdk_method": "rest.Client.CurrentUser",
+      "test": "rest/users_channels_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {

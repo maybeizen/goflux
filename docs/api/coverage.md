@@ -4,12 +4,13 @@
 - **Target Fluxer server version:** `2026.1212.230836`
 - **OpenAPI 3.1.0 SHA-256:** `2b553951720ec30b23056e71f77a739e5ebfa82710321ecdd7d1d8e9e00dd8a6` (see `spec/manifest.json`)
 - **Machine-readable source:** [`docs/api/coverage.json`](coverage.json)
+- **Verification note:** `tested` entries in Phase 1A are verified against offline `httptest` contract fixtures; live server testing is tracked separately.
 
 ## Summary
 
-| Surface | Total Bot-Applicable | Implemented | Tested |
+| Surface | Total Bot-Applicable | Implemented | Tested (Offline Contract) |
 | --- | ---: | ---: | ---: |
-| REST Operations | 153 | 0 | 0 |
+| REST Operations | 153 | 4 | 4 |
 | Gateway Opcodes | 18 | 0 | 0 |
 | Gateway Dispatch Events | 68 | 0 | 0 |
 
@@ -28,11 +29,11 @@ Status values: `unsupported`, `unknown`, `planned`, `implemented`, `tested`.
 
 | ID | Method & Path | Auth | Capability / Version | Models | SDK Method | Test | Status | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `getWellKnownFluxer` | `GET /.well-known/fluxer` | `none` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://docs.fluxer.com/http-api/instance/) |
+| `getWellKnownFluxer` | `GET /.well-known/fluxer` | `none` | `fluxer-v1 (2026.1212.230836)` | `discovery.WellKnownDocument`, `discovery.ResolvedInstance` | `discovery.Resolver.Resolve` | discovery/discovery_test.go (offline httptest) | `tested` | [spec](https://docs.fluxer.com/http-api/instance/) |
 | `get_current_user_applications` | `GET /v1/applications/@me` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `refresh_attachment_urls` | `POST /v1/attachments/refresh-urls` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `logout_user` | `POST /v1/auth/logout` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
-| `get_channel` | `GET /v1/channels/{channel_id}` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
+| `get_channel` | `GET /v1/channels/{channel_id}` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | `model.Channel` | `rest.Client.Channel` | rest/users_channels_test.go (offline httptest) | `tested` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `update_channel` | `PATCH /v1/channels/{channel_id}` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `delete_channel` | `DELETE /v1/channels/{channel_id}` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `request_presigned_message_attachment_uploads` | `POST /v1/channels/{channel_id}/attachments` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
@@ -43,7 +44,7 @@ Status values: `unsupported`, `unknown`, `planned`, `implemented`, `tested`.
 | `list_channel_invites` | `GET /v1/channels/{channel_id}/invites` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `create_channel_invite` | `POST /v1/channels/{channel_id}/invites` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `list_messages` | `GET /v1/channels/{channel_id}/messages` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
-| `send_message` | `POST /v1/channels/{channel_id}/messages` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
+| `send_message` | `POST /v1/channels/{channel_id}/messages` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | `model.CreateMessageParams`, `model.Message` | `rest.Client.ChannelMessageSend` | rest/messages_test.go (offline httptest; Phase 1A text subset) | `tested` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `clear_channel_read_state` | `DELETE /v1/channels/{channel_id}/messages/ack` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `bulk_delete_messages` | `POST /v1/channels/{channel_id}/messages/bulk-delete` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `bulk_delete_my_messages_in_channel` | `POST /v1/channels/{channel_id}/messages/bulk-delete-mine` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
@@ -165,7 +166,7 @@ Status values: `unsupported`, `unknown`, `planned`, `implemented`, `tested`.
 | `delete_stage_instance` | `DELETE /v1/stage-instances/{channel_id}` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `get_sticker_metadata` | `GET /v1/stickers/{sticker_id}/metadata` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `get_sticker_source` | `GET /v1/stickers/{sticker_id}/source` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
-| `get_current_user` | `GET /v1/users/@me` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
+| `get_current_user` | `GET /v1/users/@me` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | `model.User` | `rest.Client.CurrentUser` | rest/users_channels_test.go (offline httptest) | `tested` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `list_private_channels` | `GET /v1/users/@me/channels` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `create_private_channel` | `POST /v1/users/@me/channels` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `preload_messages_for_channels_alt` | `POST /v1/users/@me/channels/messages/preload` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
