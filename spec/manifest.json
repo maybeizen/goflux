@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "updated_at": "2026-12-12",
+  "policy": "Fluxer server and OpenAPI artifacts are licensed AGPL-3.0-or-later and MUST NOT be committed into this Apache-2.0 repository or used to generate redistributed code without explicit legal clearance. This manifest records provenance, cryptographic digests, and reproducible retrieval recipes only.",
+  "artifacts": [
+    {
+      "id": "fluxer-hosted-discovery",
+      "description": "Fluxer hosted instance well-known discovery document",
+      "url": "https://fluxer.com/.well-known/fluxer",
+      "alternate_url": "https://fluxer.app/.well-known/fluxer",
+      "retrieved_at": "2026-12-12",
+      "server_version": "2026.1212.230836",
+      "redistributable": false,
+      "stored_in_repo": false,
+      "retrieval_recipe": "curl -fsSL https://fluxer.com/.well-known/fluxer -o well-known-fluxer.json"
+    },
+    {
+      "id": "fluxer-hosted-openapi-v1",
+      "description": "Fluxer hosted public API OpenAPI 3.1.0 specification (386 paths, 476 operations, 802 schemas; 148 botToken + 14 public/webhook bot-relevant operations)",
+      "url": "https://fluxer.com/api/v1/openapi.json",
+      "openapi_version": "3.1.0",
+      "info_version": "1.0.0",
+      "server_version": "2026.1212.230836",
+      "retrieved_at": "2026-12-12",
+      "sha256": "2b553951720ec30b23056e71f77a739e5ebfa82710321ecdd7d1d8e9e00dd8a6",
+      "license": "AGPL-3.0",
+      "redistributable": false,
+      "stored_in_repo": false,
+      "retrieval_recipe": "curl -fsSL https://fluxer.com/api/v1/openapi.json -o openapi.json && sha256sum openapi.json"
+    }
+  ],
+  "drift_detection": {
+    "mode": "manual",
+    "procedure": "Re-fetch https://fluxer.com/api/v1/openapi.json to a scratch directory, compare SHA-256 and X-Fluxer-Version header against this manifest, diff botToken/public paths against docs/api/coverage.json, and record any breaking or additive changes in an ADR before updating SDK contracts."
+  }
+}

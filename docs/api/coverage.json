@@ -1,0 +1,3305 @@
+{
+  "schema_version": "1",
+  "baseline_date": "2026-12-12",
+  "fluxer_server_version": "2026.1212.230836",
+  "openapi_sha256": "2b553951720ec30b23056e71f77a739e5ebfa82710321ecdd7d1d8e9e00dd8a6",
+  "summary": {
+    "rest_bot_operations": 153,
+    "rest_implemented": 0,
+    "rest_tested": 0,
+    "gateway_opcodes": 18,
+    "gateway_bot_events": 68,
+    "gateway_implemented": 0,
+    "gateway_tested": 0
+  },
+  "rest_operations": [
+    {
+      "id": "getWellKnownFluxer",
+      "method": "GET",
+      "path": "/.well-known/fluxer",
+      "tag": "Discovery",
+      "auth": "none",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/http-api/instance/"
+    },
+    {
+      "id": "get_current_user_applications",
+      "method": "GET",
+      "path": "/v1/applications/@me",
+      "tag": "OAuth2",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "refresh_attachment_urls",
+      "method": "POST",
+      "path": "/v1/attachments/refresh-urls",
+      "tag": "Messages",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "logout_user",
+      "method": "POST",
+      "path": "/v1/auth/logout",
+      "tag": "Auth",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_channel",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_channel",
+      "method": "PATCH",
+      "path": "/v1/channels/{channel_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_channel",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "request_presigned_message_attachment_uploads",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/attachments",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "abort_multipart_message_attachment_uploads",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/attachments/abort",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "complete_multipart_message_attachment_uploads",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/attachments/complete",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_channel_follower_stats",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/follower-stats",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "follow_channel",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/followers",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_channel_invites",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/invites",
+      "tag": "Invites",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_channel_invite",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/invites",
+      "tag": "Invites",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_messages",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/messages",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "send_message",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/messages",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "clear_channel_read_state",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/messages/ack",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "bulk_delete_messages",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/messages/bulk-delete",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "bulk_delete_my_messages_in_channel",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/messages/bulk-delete-mine",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_pinned_messages",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/messages/pins",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "purge_personal_notes_messages",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/messages/purge",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_message",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "edit_message",
+      "method": "PATCH",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_message",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_message_attachment",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/attachments/{attachment_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "crosspost_message",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/crosspost",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_message_crosspost_source",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/crosspost-source",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_all_reactions",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/reactions",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_reaction_users",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_all_reactions_for_emoji",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "add_reaction",
+      "method": "PUT",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_own_reaction",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_reaction_users_v2",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/users",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_reaction",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/{target_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "start_thread_from_message",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/messages/{message_id}/threads",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "set_channel_permission_overwrite",
+      "method": "PUT",
+      "path": "/v1/channels/{channel_id}/permissions/{overwrite_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_channel_permission_overwrite",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/permissions/{overwrite_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "acknowledge_pins",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/pins/ack",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "pin_message",
+      "method": "PUT",
+      "path": "/v1/channels/{channel_id}/pins/{message_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "unpin_message",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/pins/{message_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_poll_answer_voters",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/polls/{message_id}/answers/{answer_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "end_poll",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/polls/{message_id}/expire",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_channel_post_data",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/post-data",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "add_group_dm_recipient",
+      "method": "PUT",
+      "path": "/v1/channels/{channel_id}/recipients/{user_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_group_dm_recipient",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/recipients/{user_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_channel_slowmode_state",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/slowmode",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_forum_tag",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/tags",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_forum_tag",
+      "method": "PUT",
+      "path": "/v1/channels/{channel_id}/tags/{tag_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_forum_tag",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/tags/{tag_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_thread_members",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/thread-members",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "join_thread",
+      "method": "PUT",
+      "path": "/v1/channels/{channel_id}/thread-members/@me",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "leave_thread",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/thread-members/@me",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_thread_member",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/thread-members/{user_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "add_thread_member",
+      "method": "PUT",
+      "path": "/v1/channels/{channel_id}/thread-members/{user_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_thread_member",
+      "method": "DELETE",
+      "path": "/v1/channels/{channel_id}/thread-members/{user_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "start_thread",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/threads",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_private_archived_threads",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/threads/archived/private",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_public_archived_threads",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/threads/archived/public",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "search_threads",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/threads/search",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "indicate_typing",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/typing",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_joined_private_archived_threads",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/users/@me/threads/archived/private",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_channel_webhooks",
+      "method": "GET",
+      "path": "/v1/channels/{channel_id}/webhooks",
+      "tag": "Webhooks",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_webhook",
+      "method": "POST",
+      "path": "/v1/channels/{channel_id}/webhooks",
+      "tag": "Webhooks",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_discovery_categories",
+      "method": "GET",
+      "path": "/v1/discovery/categories",
+      "tag": "Discovery",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "search_discovery_guilds",
+      "method": "GET",
+      "path": "/v1/discovery/guilds",
+      "tag": "Discovery",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_emoji_metadata",
+      "method": "GET",
+      "path": "/v1/emojis/{emoji_id}/metadata",
+      "tag": "Emojis",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_emoji_source",
+      "method": "GET",
+      "path": "/v1/emojis/{emoji_id}/source",
+      "tag": "Emojis",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_experiments",
+      "method": "GET",
+      "path": "/v1/experiments",
+      "tag": "Experiments",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_gateway_bot",
+      "method": "GET",
+      "path": "/v1/gateway/bot",
+      "tag": "Gateway",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_guild",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_audit_logs",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/audit-logs",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_bans",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/bans",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_guild_ban",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/bans/{user_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "ban_guild_member",
+      "method": "PUT",
+      "path": "/v1/guilds/{guild_id}/bans/{user_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "unban_guild_member",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/bans/{user_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_channels",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/channels",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_guild_channel",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/channels",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild_channel_positions",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/channels",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_guild",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/delete",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_discovery_status",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/discovery",
+      "tag": "Discovery",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "apply_for_discovery",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/discovery",
+      "tag": "Discovery",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "edit_discovery_application",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/discovery",
+      "tag": "Discovery",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "withdraw_discovery_application",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/discovery",
+      "tag": "Discovery",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_emojis",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/emojis",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_guild_emoji",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/emojis",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "bulk_create_guild_emojis",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/emojis/bulk",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "clone_guild_emoji",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/emojis/clone",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild_emoji",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/emojis/{emoji_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_guild_emoji",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/emojis/{emoji_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_invites",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/invites",
+      "tag": "Invites",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_members",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/members",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "search_guild_members",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/members-search",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_current_guild_member",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/members/@me",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_current_guild_member",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/members/@me",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "add_current_guild_member_role",
+      "method": "PUT",
+      "path": "/v1/guilds/{guild_id}/members/@me/roles/{role_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_current_guild_member_role",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/members/@me/roles/{role_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_guild_member",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/members/{user_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild_member",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/members/{user_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_guild_member",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/members/{user_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "add_guild_member_role",
+      "method": "PUT",
+      "path": "/v1/guilds/{guild_id}/members/{user_id}/roles/{role_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "remove_guild_member_role",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/members/{user_id}/roles/{role_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_roles",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/roles",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_guild_role",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/roles",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild_role_positions",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/roles",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_role_hoist_positions",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/roles/hoist-positions",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "reset_role_hoist_positions",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/roles/hoist-positions",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild_role",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/roles/{role_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_guild_role",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/roles/{role_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild_self_assignable_roles",
+      "method": "PUT",
+      "path": "/v1/guilds/{guild_id}/self-assignable-roles",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_stickers",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/stickers",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_guild_sticker",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/stickers",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "bulk_create_guild_stickers",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/stickers/bulk",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "clone_guild_sticker",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/stickers/clone",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild_sticker",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/stickers/{sticker_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_guild_sticker",
+      "method": "DELETE",
+      "path": "/v1/guilds/{guild_id}/stickers/{sticker_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_active_threads",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/threads/active",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "transfer_guild_ownership",
+      "method": "POST",
+      "path": "/v1/guilds/{guild_id}/transfer-ownership",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_guild_vanity_url",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/vanity-url",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_guild_vanity_url",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/vanity-url",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_current_user_voice_state",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/voice-states/@me",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_current_user_voice_state",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/voice-states/@me",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_user_voice_state",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/voice-states/{user_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_user_voice_state",
+      "method": "PATCH",
+      "path": "/v1/guilds/{guild_id}/voice-states/{user_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guild_webhooks",
+      "method": "GET",
+      "path": "/v1/guilds/{guild_id}/webhooks",
+      "tag": "Webhooks",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_invite",
+      "method": "GET",
+      "path": "/v1/invites/{invite_code}",
+      "tag": "Invites",
+      "auth": "none_or_optional",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "accept_invite",
+      "method": "POST",
+      "path": "/v1/invites/{invite_code}",
+      "tag": "Invites",
+      "auth": "none_or_optional",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_invite",
+      "method": "DELETE",
+      "path": "/v1/invites/{invite_code}",
+      "tag": "Invites",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "visit_invite_guild",
+      "method": "POST",
+      "path": "/v1/invites/{invite_code}/visit",
+      "tag": "Invites",
+      "auth": "none_or_optional",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_oauth_applications_me",
+      "method": "GET",
+      "path": "/v1/oauth2/applications/@me",
+      "tag": "OAuth2",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "search_messages",
+      "method": "POST",
+      "path": "/v1/search/messages",
+      "tag": "Search",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_stage_instance",
+      "method": "POST",
+      "path": "/v1/stage-instances",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_stage_instance",
+      "method": "GET",
+      "path": "/v1/stage-instances/{channel_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_stage_instance",
+      "method": "PATCH",
+      "path": "/v1/stage-instances/{channel_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_stage_instance",
+      "method": "DELETE",
+      "path": "/v1/stage-instances/{channel_id}",
+      "tag": "Channels",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_sticker_metadata",
+      "method": "GET",
+      "path": "/v1/stickers/{sticker_id}/metadata",
+      "tag": "Stickers",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_sticker_source",
+      "method": "GET",
+      "path": "/v1/stickers/{sticker_id}/source",
+      "tag": "Stickers",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_current_user",
+      "method": "GET",
+      "path": "/v1/users/@me",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_private_channels",
+      "method": "GET",
+      "path": "/v1/users/@me/channels",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "create_private_channel",
+      "method": "POST",
+      "path": "/v1/users/@me/channels",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "preload_messages_for_channels_alt",
+      "method": "POST",
+      "path": "/v1/users/@me/channels/messages/preload",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "pin_direct_message_channel",
+      "method": "PUT",
+      "path": "/v1/users/@me/channels/{channel_id}/pin",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "unpin_direct_message_channel",
+      "method": "DELETE",
+      "path": "/v1/users/@me/channels/{channel_id}/pin",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "list_guilds",
+      "method": "GET",
+      "path": "/v1/users/@me/guilds",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "leave_guild",
+      "method": "DELETE",
+      "path": "/v1/users/@me/guilds/{guild_id}",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "bulk_delete_my_messages_in_guild",
+      "method": "POST",
+      "path": "/v1/users/@me/guilds/{guild_id}/messages/bulk-delete-mine",
+      "tag": "Guilds",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "preload_messages_for_channels",
+      "method": "POST",
+      "path": "/v1/users/@me/preload-messages",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "check_username_tag_availability",
+      "method": "GET",
+      "path": "/v1/users/check-tag",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_user_profile",
+      "method": "GET",
+      "path": "/v1/users/{target_id}/profile",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_user_by_id",
+      "method": "GET",
+      "path": "/v1/users/{user_id}",
+      "tag": "Users",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "get_webhook",
+      "method": "GET",
+      "path": "/v1/webhooks/{webhook_id}",
+      "tag": "Webhooks",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "update_webhook",
+      "method": "PATCH",
+      "path": "/v1/webhooks/{webhook_id}",
+      "tag": "Webhooks",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    },
+    {
+      "id": "delete_webhook",
+      "method": "DELETE",
+      "path": "/v1/webhooks/{webhook_id}",
+      "tag": "Webhooks",
+      "auth": "bot_token",
+      "capability_version": "fluxer-v1 (2026.1212.230836)",
+      "models": [],
+      "sdk_method": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://fluxer.com/api/v1/openapi.json"
+    }
+  ],
+  "gateway_opcodes": [
+    {
+      "op": 0,
+      "name": "Dispatch",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Server event dispatch; s present except RATE_LIMITED on Identify",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
+    },
+    {
+      "op": 1,
+      "name": "Heartbeat",
+      "direction": "C<->S",
+      "required_fields": [
+        "op",
+        "d"
+      ],
+      "semantics": "Client sends last processed seq (or null); prunes server replay buffer up to seq. Server sends at 90% interval if unacked.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
+    },
+    {
+      "op": 2,
+      "name": "Identify",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d.token",
+        "d.properties"
+      ],
+      "semantics": "Authenticate session with raw bot token (no Bot prefix), properties, optional ignored_events/flags/shard/presence. No intents.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/commands/"
+    },
+    {
+      "op": 3,
+      "name": "Presence Update",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d.status"
+      ],
+      "semantics": "Update bot presence status/custom_status; 5/20s limit.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/commands/"
+    },
+    {
+      "op": 4,
+      "name": "Voice State Update",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d.guild_id",
+        "d.channel_id"
+      ],
+      "semantics": "Join/move/update/leave voice channel; supports connection_id.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/voice/"
+    },
+    {
+      "op": 5,
+      "name": "Voice Server Ping",
+      "direction": "Reserved",
+      "required_fields": [],
+      "semantics": "Reserved; sending closes connection with 4001.",
+      "model": "",
+      "test": "",
+      "status": "unsupported",
+      "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
+    },
+    {
+      "op": 6,
+      "name": "Resume",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d.token",
+        "d.session_id",
+        "d.seq"
+      ],
+      "semantics": "Resume retained session within 60s window.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/commands/"
+    },
+    {
+      "op": 7,
+      "name": "Reconnect",
+      "direction": "S->C",
+      "required_fields": [
+        "op"
+      ],
+      "semantics": "Server drain notice followed by close 4000; client should reconnect and Resume.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
+    },
+    {
+      "op": 8,
+      "name": "Request Guild Members",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d.guild_id"
+      ],
+      "semantics": "Request member chunks -> GUILD_MEMBERS_CHUNK.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/commands/"
+    },
+    {
+      "op": 9,
+      "name": "Invalid Session",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "d"
+      ],
+      "semantics": "Always d:false on Fluxer; socket remains open for fresh Identify.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
+    },
+    {
+      "op": 10,
+      "name": "Hello",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "d.heartbeat_interval"
+      ],
+      "semantics": "Sent immediately on connect; client must Identify/Resume within 1 interval.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 11,
+      "name": "Heartbeat ACK",
+      "direction": "S->C",
+      "required_fields": [
+        "op"
+      ],
+      "semantics": "Acknowledges client Heartbeat.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 12,
+      "name": "Gateway Error",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "d.code",
+        "d.message"
+      ],
+      "semantics": "Non-fatal voice join/update refusal; socket remains open.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
+    },
+    {
+      "op": 13,
+      "name": "Voice Signal",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d"
+      ],
+      "semantics": "P2P voice signaling payload.",
+      "model": "",
+      "test": "",
+      "status": "unsupported",
+      "source": "https://docs.fluxer.com/voice/"
+    },
+    {
+      "op": 14,
+      "name": "Lazy Request",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d.guild_id"
+      ],
+      "semantics": "Guild/channel/presence/stage subscriptions.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/commands/"
+    },
+    {
+      "op": 15,
+      "name": "Request Guild Counts",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d"
+      ],
+      "semantics": "Requests guild counts -> GUILD_COUNTS_UPDATE.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/commands/"
+    },
+    {
+      "op": 16,
+      "name": "Request Channel Member Counts",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d"
+      ],
+      "semantics": "Requests channel member counts -> CHANNEL_MEMBER_COUNTS_UPDATE.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/commands/"
+    },
+    {
+      "op": 28,
+      "name": "Request Forum Unreads",
+      "direction": "C->S",
+      "required_fields": [
+        "op",
+        "d"
+      ],
+      "semantics": "Requests forum unreads -> FORUM_UNREADS.",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/commands/"
+    }
+  ],
+  "gateway_events": [
+    {
+      "op": 0,
+      "type": "READY",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event READY",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "RESUMED",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event RESUMED",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "RATE_LIMITED",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event RATE_LIMITED",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "USER_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event USER_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_CREATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_CREATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_SYNC",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_SYNC",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_DELETE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_DELETE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_HEALTH_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_HEALTH_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_ROLE_CREATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_ROLE_CREATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_ROLE_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_ROLE_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_ROLE_UPDATE_BULK",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_ROLE_UPDATE_BULK",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_ROLE_DELETE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_ROLE_DELETE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_EMOJIS_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_EMOJIS_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_STICKERS_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_STICKERS_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "CHANNEL_CREATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event CHANNEL_CREATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "CHANNEL_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event CHANNEL_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "CHANNEL_UPDATE_BULK",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event CHANNEL_UPDATE_BULK",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "CHANNEL_DELETE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event CHANNEL_DELETE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "CHANNEL_RECIPIENT_ADD",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event CHANNEL_RECIPIENT_ADD",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "CHANNEL_RECIPIENT_REMOVE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event CHANNEL_RECIPIENT_REMOVE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "WEBHOOKS_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event WEBHOOKS_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "INVITE_CREATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event INVITE_CREATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "INVITE_DELETE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event INVITE_DELETE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "THREAD_CREATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event THREAD_CREATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "THREAD_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event THREAD_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "THREAD_DELETE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event THREAD_DELETE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "THREAD_LIST_SYNC",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event THREAD_LIST_SYNC",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "THREAD_MEMBER_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event THREAD_MEMBER_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "THREAD_MEMBERS_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event THREAD_MEMBERS_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "THREAD_MEMBER_LIST_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event THREAD_MEMBER_LIST_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "FORUM_UNREADS",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event FORUM_UNREADS",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_MEMBER_ADD",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_MEMBER_ADD",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_MEMBER_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_MEMBER_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_MEMBER_REMOVE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_MEMBER_REMOVE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_MEMBERS_CHUNK",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_MEMBERS_CHUNK",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_MEMBER_LIST_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_MEMBER_LIST_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_AUDIT_LOG_ENTRY_CREATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_AUDIT_LOG_ENTRY_CREATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_BAN_ADD",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_BAN_ADD",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_BAN_REMOVE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_BAN_REMOVE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "PRESENCE_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event PRESENCE_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "PASSIVE_UPDATES",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event PASSIVE_UPDATES",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_CREATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_CREATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_DELETE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_DELETE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_DELETE_BULK",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_DELETE_BULK",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_REACTION_ADD",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_ADD",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_REACTION_ADD_MANY",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_ADD_MANY",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_REACTION_REMOVE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_REACTION_REMOVE_ALL",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE_ALL",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_REACTION_REMOVE_EMOJI",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_REACTION_REMOVE_EMOJI",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_POLL_VOTE_ADD",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_POLL_VOTE_ADD",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_POLL_VOTE_REMOVE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_POLL_VOTE_REMOVE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_POLL_VOTE_ADD_MANY",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_POLL_VOTE_ADD_MANY",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "MESSAGE_POLL_VOTE_REMOVE_MANY",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event MESSAGE_POLL_VOTE_REMOVE_MANY",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "TYPING_START",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event TYPING_START",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "CHANNEL_PINS_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event CHANNEL_PINS_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "VOICE_STATE_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event VOICE_STATE_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "VOICE_SERVER_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event VOICE_SERVER_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "VOICE_JOIN_QUEUED",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event VOICE_JOIN_QUEUED",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "STAGE_INSTANCE_CREATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event STAGE_INSTANCE_CREATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "STAGE_INSTANCE_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event STAGE_INSTANCE_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "STAGE_INSTANCE_DELETE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event STAGE_INSTANCE_DELETE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "STAGE_COUNTS_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event STAGE_COUNTS_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "STAGE_VOICE_STATES_SYNC",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event STAGE_VOICE_STATES_SYNC",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "STAGE_AUDIENCE_LIST_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event STAGE_AUDIENCE_LIST_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "GUILD_COUNTS_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event GUILD_COUNTS_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    },
+    {
+      "op": 0,
+      "type": "CHANNEL_MEMBER_COUNTS_UPDATE",
+      "direction": "S->C",
+      "required_fields": [
+        "op",
+        "t",
+        "d"
+      ],
+      "semantics": "Fluxer Gateway dispatch event CHANNEL_MEMBER_COUNTS_UPDATE",
+      "model": "",
+      "test": "",
+      "status": "planned",
+      "source": "https://docs.fluxer.com/gateway/overview/"
+    }
+  ],
+  "intentional_exclusions": [
+    {
+      "feature": "Slash commands / Application commands / Interactions / Modals / Message Components",
+      "status": "unsupported",
+      "reason": "Not present in Fluxer OpenAPI 3.1.0 (2026.1212.230836) or Gateway protocol."
+    },
+    {
+      "feature": "Discord Gateway Intents bitmask",
+      "status": "unsupported",
+      "reason": "Fluxer Gateway has no intents bitmask; uses ignored_events, flags, and Lazy Request."
+    },
+    {
+      "feature": "Discord UDP/RTP/AEAD voice protocol",
+      "status": "unsupported",
+      "reason": "Fluxer voice uses LiveKit media grants (and P2P ICE for direct calls)."
+    },
+    {
+      "feature": "User-only sessionToken routes (238 operations) and user-client-only Gateway events",
+      "status": "unsupported",
+      "reason": "Out of scope per GOAL.md (no user-account automation/self-bots)."
+    }
+  ]
+}
