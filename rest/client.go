@@ -114,11 +114,20 @@ type origin struct {
 	host   string
 }
 
+func hasDisallowedTokenChar(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] <= 0x20 || s[i] == 0x7f {
+			return true
+		}
+	}
+	return false
+}
+
 // New validates cfg and returns an isolated REST Client without performing any
 // network I/O.
 func New(cfg Config) (*Client, error) {
 	token := strings.TrimSpace(cfg.Token)
-	if token == "" || strings.ContainsAny(token, "\r\n\t ") {
+	if token == "" || hasDisallowedTokenChar(token) {
 		return nil, ErrEmptyToken
 	}
 
@@ -141,9 +150,13 @@ func New(cfg Config) (*Client, error) {
 		hc = http.Client{Timeout: DefaultTimeout}
 	}
 	callerCheckRedirect := hc.CheckRedirect
+	allowInsecure := cfg.AllowInsecureHTTP
 	hc.CheckRedirect = func(req *http.Request, via []*http.Request) error {
 		if !sameOrigin(baseOrigin, req.URL) {
 			req.Header.Del("Authorization")
+		}
+		if !allowInsecure && !strings.EqualFold(req.URL.Scheme, "https") {
+			return fmt.Errorf("%w: redirect to %s", discovery.ErrInsecureScheme, req.URL.Scheme)
 		}
 		if callerCheckRedirect != nil {
 			return callerCheckRedirect(req, via)
@@ -279,7 +292,7 @@ func (c *Client) doJSON(
 		if err != nil {
 			// Never automatically replay ambiguous transport errors (protects
 			// non-idempotent writes such as message creation).
-			if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+			if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, discovery.ErrInsecureScheme) {
 				return err
 			}
 			return fmt.Errorf("rest: %s %s: %s", method, routeTemplate, c.redact(err.Error()))

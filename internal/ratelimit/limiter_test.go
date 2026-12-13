@@ -28,26 +28,33 @@ func TestLimiterDefaultsAndRouteBucketAssociation(t *testing.T) {
 	h.Set("X-RateLimit-Bucket", "b1")
 	h.Set("X-RateLimit-Remaining", "0")
 	h.Set("X-RateLimit-Reset-After", "2.5")
-	if d := lim.Update("POST /channels/100/messages", "100", http.StatusOK, h, nil, false); d != 0 {
+	if d := lim.Update("POST /channels/{channel_id}/messages", "100", http.StatusOK, h, nil, false); d != 0 {
 		t.Fatalf("non-429 delay = %v, want 0", d)
 	}
 
-	// Route B on the same major resource learns the same bucket "b1".
+	// Same route template on a DIFFERENT major resource ("200") must NOT be
+	// blocked by channel 100's exhausted bucket, and updating channel 200 must
+	// NOT clear or bypass channel 100's active rate limit.
+	if err := lim.Wait(context.Background(), "POST /channels/{channel_id}/messages", "200"); err != nil {
+		t.Fatalf("unrelated major resource blocked: %v", err)
+	}
+	h200 := http.Header{}
+	h200.Set("X-RateLimit-Bucket", "b1")
+	h200.Set("X-RateLimit-Remaining", "5")
+	h200.Set("X-RateLimit-Reset-After", "2.5")
+	lim.Update("POST /channels/{channel_id}/messages", "200", http.StatusOK, h200, nil, false)
+
+	// Route B on channel 100 learns the same bucket "b1".
 	h2 := http.Header{}
 	h2.Set("X-RateLimit-Bucket", "b1")
 	h2.Set("X-RateLimit-Remaining", "0")
 	h2.Set("X-RateLimit-Reset-After", "2.5")
-	lim.Update("GET /channels/100", "100", http.StatusOK, h2, nil, false)
+	lim.Update("GET /channels/{channel_id}", "100", http.StatusOK, h2, nil, false)
 
-	// Different major resource "200" must NOT be blocked by channel 100.
-	if err := lim.Wait(context.Background(), "POST /channels/200/messages", "200"); err != nil {
-		t.Fatalf("unrelated major resource blocked: %v", err)
-	}
-
-	// Route B on channel 100 MUST wait 2.5s.
+	// Channel 100 MUST still wait 2.5s even after channel 200 updated "b1".
 	done := make(chan error, 1)
 	go func() {
-		done <- lim.Wait(context.Background(), "GET /channels/100", "100")
+		done <- lim.Wait(context.Background(), "POST /channels/{channel_id}/messages", "100")
 	}()
 
 	gotWait := <-clk.WaitNotifications()

@@ -154,6 +154,23 @@ func TestRedirectStripsAuthorizationCrossOrigin(t *testing.T) {
 		t.Fatalf("custom redirect err = %v", err)
 	}
 
+	// HTTPS -> HTTP downgrade redirect must be blocked when AllowInsecureHTTP is false.
+	tlsSrv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, other.URL+"/dest", http.StatusFound)
+	}))
+	defer tlsSrv.Close()
+	cTLS, err := New(Config{
+		Token:      "super-secret",
+		APIBaseURL: tlsSrv.URL,
+		HTTPClient: tlsSrv.Client(),
+	})
+	if err != nil {
+		t.Fatalf("New TLS: %v", err)
+	}
+	if err := cTLS.doJSON(context.Background(), http.MethodGet, "/down", "/down", "", nil, nil); !errors.Is(err, discovery.ErrInsecureScheme) {
+		t.Fatalf("downgrade redirect err = %v, want ErrInsecureScheme", err)
+	}
+
 	// sameOrigin nil URL guard.
 	if sameOrigin(origin{scheme: "https", host: "a"}, nil) {
 		t.Fatal("sameOrigin(nil) must be false")

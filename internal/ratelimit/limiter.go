@@ -49,10 +49,10 @@ type Limiter struct {
 	clk        clock.Clock
 	maxBuckets int
 
-	mu          sync.Mutex
-	globalReset time.Time
-	routeToKey  map[string]string
-	buckets     map[string]*bucket
+	mu              sync.Mutex
+	globalReset     time.Time
+	routeToBucketID map[string]string
+	buckets         map[string]*bucket
 }
 
 // New creates a new isolated Limiter.
@@ -66,10 +66,10 @@ func New(cfg Config) *Limiter {
 		maxBuckets = DefaultMaxBuckets
 	}
 	return &Limiter{
-		clk:        clk,
-		maxBuckets: maxBuckets,
-		routeToKey: make(map[string]string),
-		buckets:    make(map[string]*bucket),
+		clk:             clk,
+		maxBuckets:      maxBuckets,
+		routeToBucketID: make(map[string]string),
+		buckets:         make(map[string]*bucket),
 	}
 }
 
@@ -143,12 +143,12 @@ func (l *Limiter) Update(
 
 	var bucketKey string
 	if bucketID != "" {
+		l.routeToBucketID[routeKey] = bucketID
 		bucketKey = bucketID + ":" + majorParam
-		l.routeToKey[routeKey] = bucketKey
-	} else if existing, ok := l.routeToKey[routeKey]; ok {
-		bucketKey = existing
+	} else if existingID, ok := l.routeToBucketID[routeKey]; ok {
+		bucketKey = existingID + ":" + majorParam
 	} else {
-		bucketKey = "route:" + routeKey
+		bucketKey = "route:" + routeKey + ":" + majorParam
 	}
 
 	if statusCode == http.StatusTooManyRequests {
@@ -199,15 +199,14 @@ func (l *Limiter) BucketCount() int {
 }
 
 func (l *Limiter) lookupBucketLocked(routeKey, majorParam string) *bucket {
-	if key, ok := l.routeToKey[routeKey]; ok {
-		if b, exists := l.buckets[key]; exists {
+	if bucketID, ok := l.routeToBucketID[routeKey]; ok {
+		if b, exists := l.buckets[bucketID+":"+majorParam]; exists {
 			return b
 		}
 	}
-	if b, exists := l.buckets["route:"+routeKey]; exists {
+	if b, exists := l.buckets["route:"+routeKey+":"+majorParam]; exists {
 		return b
 	}
-	_ = majorParam
 	return nil
 }
 
@@ -240,11 +239,6 @@ func (l *Limiter) evictOldestLocked() {
 		}
 	}
 	delete(l.buckets, oldestKey)
-	for rk, bk := range l.routeToKey {
-		if bk == oldestKey {
-			delete(l.routeToKey, rk)
-		}
-	}
 }
 
 func computeRetryDelay(headers http.Header, bodyRetryAfter *float64) time.Duration {

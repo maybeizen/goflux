@@ -82,6 +82,18 @@ func TestNormalizeAPIBaseURL(t *testing.T) {
 			ver:     1,
 			wantErr: discovery.ErrInvalidURL,
 		},
+		{
+			name:    "fragment rejected",
+			raw:     "https://example.com/api#frag",
+			ver:     1,
+			wantErr: discovery.ErrInvalidURL,
+		},
+		{
+			name:    "bare trailing question mark rejected",
+			raw:     "https://example.com/api?",
+			ver:     1,
+			wantErr: discovery.ErrInvalidURL,
+		},
 	}
 
 	for _, tc := range cases {
@@ -308,9 +320,9 @@ func TestResolverErrorsAndCancellation(t *testing.T) {
 		}
 	})
 
-	t.Run("valid wss over https server", func(t *testing.T) {
+	t.Run("valid wss with query params preserved over https server", func(t *testing.T) {
 		srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			_, _ = w.Write([]byte(`{"endpoints":{"api_public":"https://ok.example/api","gateway":"wss://gw.example/"}}`))
+			_, _ = w.Write([]byte(`{"endpoints":{"api_public":"https://ok.example/api","gateway":"wss://gw.example/?region=eu"}}`))
 		}))
 		defer srv.Close()
 		r, err := discovery.NewResolver(discovery.Config{InstanceURL: srv.URL, HTTPClient: srv.Client()})
@@ -321,8 +333,54 @@ func TestResolverErrorsAndCancellation(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Resolve TLS: %v", err)
 		}
-		if res.GatewayURL != "wss://gw.example" {
-			t.Fatalf("GatewayURL = %q", res.GatewayURL)
+		if res.GatewayURL != "wss://gw.example?region=eu" {
+			t.Fatalf("GatewayURL = %q, want wss://gw.example?region=eu", res.GatewayURL)
+		}
+	})
+
+	t.Run("https to http downgrade redirect blocked and caller CheckRedirect honored", func(t *testing.T) {
+		plain := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			_, _ = w.Write([]byte(`{"endpoints":{"api_public":"https://ok.example/api"}}`))
+		}))
+		defer plain.Close()
+
+		var tlsSrv *httptest.Server
+		tlsSrv = httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			switch r.URL.Path {
+			case "/downgrade/.well-known/fluxer":
+				http.Redirect(w, r, plain.URL+"/.well-known/fluxer", http.StatusFound)
+			case "/loop/.well-known/fluxer":
+				http.Redirect(w, r, tlsSrv.URL+"/loop/.well-known/fluxer", http.StatusFound)
+			case "/ok/.well-known/fluxer":
+				http.Redirect(w, r, tlsSrv.URL+"/final", http.StatusFound)
+			case "/final":
+				_, _ = w.Write([]byte(`{"endpoints":{"api_public":"https://ok.example/api"}}`))
+			}
+		}))
+		defer tlsSrv.Close()
+
+		rDown, _ := discovery.NewResolver(discovery.Config{InstanceURL: tlsSrv.URL + "/downgrade", HTTPClient: tlsSrv.Client()})
+		if _, err := rDown.Resolve(context.Background()); !errors.Is(err, discovery.ErrInsecureScheme) {
+			t.Fatalf("downgrade redirect err = %v, want ErrInsecureScheme", err)
+		}
+
+		rLoop, _ := discovery.NewResolver(discovery.Config{InstanceURL: tlsSrv.URL + "/loop", HTTPClient: tlsSrv.Client()})
+		if _, err := rLoop.Resolve(context.Background()); err == nil || !strings.Contains(err.Error(), "10 redirects") {
+			t.Fatalf("loop redirect err = %v, want 10 redirects", err)
+		}
+
+		rOK, _ := discovery.NewResolver(discovery.Config{InstanceURL: tlsSrv.URL + "/ok", HTTPClient: tlsSrv.Client()})
+		if res, err := rOK.Resolve(context.Background()); err != nil || res.APIBaseURL != "https://ok.example/api/v1" {
+			t.Fatalf("same-https redirect = %v, %v", res, err)
+		}
+
+		customClient := tlsSrv.Client()
+		customClient.CheckRedirect = func(*http.Request, []*http.Request) error {
+			return errors.New("custom discovery stop")
+		}
+		rCustom, _ := discovery.NewResolver(discovery.Config{InstanceURL: tlsSrv.URL + "/ok", HTTPClient: customClient})
+		if _, err := rCustom.Resolve(context.Background()); err == nil || !strings.Contains(err.Error(), "custom discovery stop") {
+			t.Fatalf("custom redirect err = %v", err)
 		}
 	})
 
@@ -358,6 +416,7 @@ func TestResolverErrorsAndCancellation(t *testing.T) {
 
 	t.Run("nil context fails NewRequestWithContext", func(t *testing.T) {
 		r, _ := discovery.NewResolver(discovery.Config{InstanceURL: "https://example.com"})
+		//lint:ignore SA1012 intentionally testing nil context error path
 		//nolint:staticcheck // intentionally testing nil context error path
 		if _, err := r.Resolve(nil); err == nil {
 			t.Fatal("expected error for nil context")

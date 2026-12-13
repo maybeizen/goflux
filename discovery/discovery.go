@@ -122,7 +122,7 @@ type Config struct {
 type Resolver struct {
 	instanceURL       string
 	apiBaseOverride   string
-	httpClient        *http.Client
+	httpClient        http.Client
 	allowInsecureHTTP bool
 	maxBodyBytes      int64
 	userAgent         string
@@ -148,9 +148,26 @@ func NewResolver(cfg Config) (*Resolver, error) {
 		}
 	}
 
-	hc := cfg.HTTPClient
-	if hc == nil {
-		hc = &http.Client{Timeout: DefaultTimeout}
+	var hc http.Client
+	if cfg.HTTPClient != nil {
+		// Copy by value so caller's *http.Client is never mutated.
+		hc = *cfg.HTTPClient
+	} else {
+		hc = http.Client{Timeout: DefaultTimeout}
+	}
+	callerCheckRedirect := hc.CheckRedirect
+	allowInsecure := cfg.AllowInsecureHTTP
+	hc.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		if !allowInsecure && !strings.EqualFold(req.URL.Scheme, "https") {
+			return fmt.Errorf("%w: redirect to %s", ErrInsecureScheme, req.URL.Scheme)
+		}
+		if callerCheckRedirect != nil {
+			return callerCheckRedirect(req, via)
+		}
+		if len(via) >= 10 {
+			return errors.New("stopped after 10 redirects")
+		}
+		return nil
 	}
 
 	maxBody := cfg.MaxBodyBytes
@@ -289,7 +306,7 @@ func NormalizeAPIBaseURL(raw string, apiVersion int, allowInsecure bool) (string
 }
 
 func validateHTTPURL(raw string, allowInsecure bool) (string, error) {
-	u, err := parseStrictURL(raw)
+	u, err := parseStrictURL(raw, false)
 	if err != nil {
 		return "", err
 	}
@@ -307,7 +324,8 @@ func validateHTTPURL(raw string, allowInsecure bool) (string, error) {
 }
 
 func validateWSURL(raw string, allowInsecure bool) (string, error) {
-	u, err := parseStrictURL(raw)
+	// Preserve existing query parameters on discovered Gateway URLs per ADR 0005.
+	u, err := parseStrictURL(raw, true)
 	if err != nil {
 		return "", err
 	}
@@ -324,7 +342,7 @@ func validateWSURL(raw string, allowInsecure bool) (string, error) {
 	return u.String(), nil
 }
 
-func parseStrictURL(raw string) (*url.URL, error) {
+func parseStrictURL(raw string, allowQuery bool) (*url.URL, error) {
 	trimmed := strings.TrimSpace(raw)
 	if trimmed == "" {
 		return nil, fmt.Errorf("%w: empty URL", ErrInvalidURL)
@@ -336,8 +354,11 @@ func parseStrictURL(raw string) (*url.URL, error) {
 	if u.User != nil {
 		return nil, fmt.Errorf("%w: embedded userinfo is not allowed", ErrInvalidURL)
 	}
-	if u.RawQuery != "" || u.Fragment != "" {
-		return nil, fmt.Errorf("%w: query and fragment are not allowed in base URL", ErrInvalidURL)
+	if u.Fragment != "" {
+		return nil, fmt.Errorf("%w: fragment is not allowed in endpoint URL", ErrInvalidURL)
+	}
+	if !allowQuery && (u.RawQuery != "" || u.ForceQuery) {
+		return nil, fmt.Errorf("%w: query is not allowed in base URL", ErrInvalidURL)
 	}
 	u.Scheme = strings.ToLower(u.Scheme)
 	return u, nil
