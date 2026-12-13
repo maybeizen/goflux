@@ -265,6 +265,17 @@ func (c *Client) doJSON(
 		}
 	}
 
+	var auditHeader string
+	if method != http.MethodGet {
+		if reason, ok := AuditLogReasonFromContext(ctx); ok {
+			var err error
+			auditHeader, err = encodeAuditLogReason(reason)
+			if err != nil {
+				return err
+			}
+		}
+	}
+
 	routeKey := method + " " + routeTemplate
 	fullURL := c.apiBaseURL + resourcePath
 
@@ -286,6 +297,9 @@ func (c *Client) doJSON(
 		req.Header.Set("User-Agent", c.userAgent)
 		if payload != nil {
 			req.Header.Set("Content-Type", "application/json")
+		}
+		if auditHeader != "" {
+			req.Header.Set("X-Audit-Log-Reason", auditHeader)
 		}
 
 		resp, err := c.httpClient.Do(req)
