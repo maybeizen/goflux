@@ -634,7 +634,9 @@ func TestClientPeerReviewRegressionFixes(t *testing.T) {
 	}
 	// Send malformed envelope (non-disconnect in-session error).
 	fc.push(`{not-json`)
-	<-errCh
+	if gotErr := <-errCh; gotErr == nil {
+		t.Fatal("expected non-nil malformed envelope error")
+	}
 	if !c1.IsReady() {
 		t.Fatal("expected IsReady() to remain true after non-disconnect in-session error")
 	}
