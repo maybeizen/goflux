@@ -36,10 +36,10 @@
       "tag": "OAuth2",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Application",
+      "sdk_method": "rest.Client.CurrentApplication",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -49,10 +49,10 @@
       "tag": "Messages",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.RefreshedAttachmentURL",
+      "sdk_method": "rest.Client.AttachmentsRefreshURLs",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -65,7 +65,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -160,10 +160,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ChannelFollowerStats",
+      "sdk_method": "rest.Client.ChannelFollowerStats",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -173,10 +173,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.FollowedChannel",
+      "sdk_method": "rest.Client.ChannelFollow",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -253,7 +253,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -310,7 +310,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -365,10 +365,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.ChannelMessageAttachmentDelete",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -509,10 +509,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.StartThreadFromMessageParams, model.Channel",
+      "sdk_method": "rest.Client.ThreadStartFromMessage",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -553,7 +553,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -589,10 +589,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ListPollVotersParams, model.PollAnswerVoters",
+      "sdk_method": "rest.Client.PollAnswerVoters",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -602,10 +602,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Message",
+      "sdk_method": "rest.Client.PollExpire",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -654,10 +654,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ChannelSlowmodeState",
+      "sdk_method": "rest.Client.ChannelSlowmode",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -667,10 +667,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ForumTagParams, model.Channel",
+      "sdk_method": "rest.Client.ForumTagCreate",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -680,10 +680,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ForumTagParams, model.Channel",
+      "sdk_method": "rest.Client.ForumTagEdit",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -693,10 +693,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Channel",
+      "sdk_method": "rest.Client.ForumTagDelete",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -706,10 +706,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ListThreadMembersParams, model.ThreadMember",
+      "sdk_method": "rest.Client.ThreadMembers",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -719,10 +719,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.ThreadJoin",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -732,10 +732,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.ThreadLeave",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -745,10 +745,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ThreadMember",
+      "sdk_method": "rest.Client.ThreadMember",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -758,10 +758,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.ThreadMemberAdd",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -771,10 +771,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.ThreadMemberRemove",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -784,10 +784,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.StartThreadParams, model.Channel",
+      "sdk_method": "rest.Client.ThreadStart",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -797,10 +797,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ListArchivedThreadsParams, model.ArchivedThreads",
+      "sdk_method": "rest.Client.ChannelThreadsArchivedPrivate",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -810,10 +810,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ListArchivedThreadsParams, model.ArchivedThreads",
+      "sdk_method": "rest.Client.ChannelThreadsArchivedPublic",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -823,10 +823,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.SearchThreadsParams, model.ThreadSearchResult",
+      "sdk_method": "rest.Client.ChannelThreadsSearch",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -849,10 +849,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ListArchivedThreadsParams, model.ArchivedThreads",
+      "sdk_method": "rest.Client.ChannelThreadsArchivedPrivateJoined",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -888,10 +888,10 @@
       "tag": "Discovery",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.DiscoveryCategory",
+      "sdk_method": "rest.Client.DiscoveryCategories",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -901,10 +901,10 @@
       "tag": "Discovery",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.SearchDiscoveryGuildsParams, model.DiscoveryGuildsPage",
+      "sdk_method": "rest.Client.DiscoveryGuildsSearch",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -943,7 +943,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1109,7 +1109,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1587,10 +1587,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ActiveThreads",
+      "sdk_method": "rest.Client.GuildThreadsActive",
+      "test": "rest/threads_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1603,7 +1603,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1720,7 +1720,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1746,7 +1746,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1756,10 +1756,10 @@
       "tag": "OAuth2",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Application",
+      "sdk_method": "rest.Client.CurrentOAuth2Applications",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1782,10 +1782,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.CreateStageInstanceParams, model.StageInstance",
+      "sdk_method": "rest.Client.StageInstanceCreate",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1795,10 +1795,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.StageInstance",
+      "sdk_method": "rest.Client.StageInstance",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1808,10 +1808,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyStageInstanceParams, model.StageInstance",
+      "sdk_method": "rest.Client.StageInstanceEdit",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1821,10 +1821,10 @@
       "tag": "Channels",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.StageInstanceDelete",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1875,10 +1875,10 @@
       "tag": "Users",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Channel",
+      "sdk_method": "rest.Client.UserChannels",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1888,10 +1888,10 @@
       "tag": "Users",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.CreatePrivateChannelParams, model.Channel",
+      "sdk_method": "rest.Client.UserChannelCreate",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1904,7 +1904,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1917,7 +1917,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1930,7 +1930,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1982,7 +1982,7 @@
       "models": [],
       "sdk_method": "",
       "test": "",
-      "status": "planned",
+      "status": "out_of_scope",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -2005,10 +2005,10 @@
       "tag": "Users",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.UserProfile",
+      "sdk_method": "rest.Client.UserProfile",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -2018,10 +2018,10 @@
       "tag": "Users",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.User",
+      "sdk_method": "rest.Client.User",
+      "test": "rest/resources_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -2690,9 +2690,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event THREAD_CREATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ThreadCreate",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2705,9 +2705,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event THREAD_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ThreadUpdate",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2720,9 +2720,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event THREAD_DELETE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ThreadDelete",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2735,9 +2735,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event THREAD_LIST_SYNC",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ThreadListSync",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2750,9 +2750,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event THREAD_MEMBER_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ThreadMemberUpdate",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2765,9 +2765,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event THREAD_MEMBERS_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.ThreadMembersUpdate",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
