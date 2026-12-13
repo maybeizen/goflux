@@ -55,43 +55,131 @@ func (f MessageFlags) Has(flag MessageFlags) bool {
 	return f&flag == flag
 }
 
-// Message represents a Fluxer message returned by
-// POST /v1/channels/{channel_id}/messages (OpenAPI 3.1.0 MessageResponseSchema).
+// MessageReferenceType identifies how a message references another message
+// (OpenAPI 3.1.0 MessageReferenceTypeInput).
+type MessageReferenceType int32
+
+const (
+	MessageReferenceTypeDefault MessageReferenceType = 0
+	MessageReferenceTypeForward MessageReferenceType = 1
+)
+
+// MessageReference links a message to another message (for example, a reply or
+// forward).
+type MessageReference struct {
+	Type          Optional[MessageReferenceType] `json:"type,omitzero"`
+	MessageID     Snowflake                      `json:"message_id"`
+	ChannelID     Optional[Snowflake]            `json:"channel_id,omitzero"`
+	GuildID       Optional[Snowflake]            `json:"guild_id,omitzero"`
+	AttachmentIDs []Snowflake                    `json:"attachment_ids,omitempty"`
+	EmbedIndices  []int32                        `json:"embed_indices,omitempty"`
+}
+
+// AllowedMentions controls which mentions in a message notify users or roles
+// (OpenAPI 3.1.0 AllowedMentionsRequest).
+type AllowedMentions struct {
+	Parse       []string       `json:"parse,omitempty"`
+	Users       []Snowflake    `json:"users,omitempty"`
+	Roles       []Snowflake    `json:"roles,omitempty"`
+	RepliedUser Optional[bool] `json:"replied_user,omitzero"`
+}
+
+// Message represents a Fluxer message returned by message endpoints
+// (OpenAPI 3.1.0 MessageResponseSchema).
 type Message struct {
-	ID              Snowflake    `json:"id"`
-	ChannelID       Snowflake    `json:"channel_id"`
-	Author          User         `json:"author"`
-	WebhookID       *Snowflake   `json:"webhook_id,omitempty"`
-	Type            MessageType  `json:"type"`
-	Flags           MessageFlags `json:"flags"`
-	Content         string       `json:"content"`
-	Timestamp       time.Time    `json:"timestamp"`
-	EditedTimestamp *time.Time   `json:"edited_timestamp,omitempty"`
-	Pinned          bool         `json:"pinned"`
-	MentionEveryone bool         `json:"mention_everyone"`
-	TTS             bool         `json:"tts"`
-	Mentions        []User       `json:"mentions"`
-	MentionRoles    []Snowflake  `json:"mention_roles"`
-	Nonce           *string      `json:"nonce,omitempty"`
+	ID               Snowflake         `json:"id"`
+	ChannelID        Snowflake         `json:"channel_id"`
+	Author           User              `json:"author"`
+	WebhookID        *Snowflake        `json:"webhook_id,omitempty"`
+	Type             MessageType       `json:"type"`
+	Flags            MessageFlags      `json:"flags"`
+	Content          string            `json:"content"`
+	Timestamp        time.Time         `json:"timestamp"`
+	EditedTimestamp  *time.Time        `json:"edited_timestamp,omitempty"`
+	Pinned           bool              `json:"pinned"`
+	MentionEveryone  bool              `json:"mention_everyone"`
+	TTS              bool              `json:"tts"`
+	Mentions         []User            `json:"mentions"`
+	MentionRoles     []Snowflake       `json:"mention_roles"`
+	Embeds           []Embed           `json:"embeds,omitempty"`
+	Attachments      []Attachment      `json:"attachments,omitempty"`
+	Reactions        []Reaction        `json:"reactions,omitempty"`
+	MessageReference *MessageReference `json:"message_reference,omitempty"`
+	Nonce            *string           `json:"nonce,omitempty"`
 }
 
-// CreateMessageParams is the JSON request body for creating a text message via
-// POST /v1/channels/{channel_id}/messages.
+// CreateMessageParams is the request payload for creating a message via
+// POST /v1/channels/{channel_id}/messages (MessageRequestSchema).
 //
-// Phase 1A supports text message creation (Content, TTS, Flags, and Nonce).
-// Embeds, polls, attachments, stickers, and replies are deferred to Phase 1B.
+// Supported fields include text Content, Embeds, Attachments metadata (paired
+// with multipart file uploads in rest.Client.ChannelMessageSendComplex),
+// MessageReference (replies/forwards), AllowedMentions, TTS, Flags, and Nonce.
 type CreateMessageParams struct {
-	Content string                 `json:"content"`
-	TTS     Optional[bool]         `json:"tts,omitzero"`
-	Flags   Optional[MessageFlags] `json:"flags,omitzero"`
-	Nonce   Optional[string]       `json:"nonce,omitzero"`
+	Content          string                 `json:"content,omitempty"`
+	Embeds           []Embed                `json:"embeds,omitempty"`
+	Attachments      []AttachmentMetadata   `json:"attachments,omitempty"`
+	MessageReference *MessageReference      `json:"message_reference,omitempty"`
+	AllowedMentions  *AllowedMentions       `json:"allowed_mentions,omitempty"`
+	TTS              Optional[bool]         `json:"tts,omitzero"`
+	Flags            Optional[MessageFlags] `json:"flags,omitzero"`
+	Nonce            Optional[string]       `json:"nonce,omitzero"`
 }
 
-// Validate checks that required fields for Phase 1A text message creation are
-// present without imposing undocumented content restrictions.
+// Validate checks that at least one sendable payload element (Content, Embeds,
+// or Attachments) is present without imposing undocumented restrictions.
 func (p CreateMessageParams) Validate() error {
-	if p.Content == "" {
+	if p.Content == "" && len(p.Embeds) == 0 && len(p.Attachments) == 0 {
 		return ErrEmptyMessageContent
 	}
 	return nil
+}
+
+// EditMessageParams is the PATCH payload for editing an existing message via
+// PATCH /v1/channels/{channel_id}/messages/{message_id}
+// (MessageUpdateRequestSchema).
+type EditMessageParams struct {
+	Content         Nullable[string]               `json:"content,omitzero"`
+	Embeds          Optional[[]Embed]              `json:"embeds,omitzero"`
+	AllowedMentions Nullable[AllowedMentions]      `json:"allowed_mentions,omitzero"`
+	Flags           Optional[MessageFlags]         `json:"flags,omitzero"`
+	Attachments     Optional[[]AttachmentMetadata] `json:"attachments,omitzero"`
+}
+
+// ListMessagesParams configures query pagination for
+// GET /v1/channels/{channel_id}/messages.
+type ListMessagesParams struct {
+	Limit     int
+	Before    Snowflake
+	After     Snowflake
+	Around    Snowflake
+	WithSaved Optional[bool]
+}
+
+// BulkDeleteMessagesParams is the JSON body for
+// POST /v1/channels/{channel_id}/messages/bulk-delete.
+type BulkDeleteMessagesParams struct {
+	MessageIDs []Snowflake `json:"message_ids"`
+}
+
+// ChannelPin represents a single pinned message entry returned inside
+// ChannelPinsPage (OpenAPI 3.1.0 ChannelPinResponse).
+type ChannelPin struct {
+	Message  Message   `json:"message"`
+	PinnedAt time.Time `json:"pinned_at"`
+}
+
+// ChannelPinsPage is the paginated response from
+// GET /v1/channels/{channel_id}/messages/pins (OpenAPI 3.1.0
+// ChannelPinsResponse).
+type ChannelPinsPage struct {
+	Items   []ChannelPin `json:"items"`
+	HasMore bool         `json:"has_more"`
+}
+
+// ListPinsParams configures query pagination for
+// GET /v1/channels/{channel_id}/messages/pins.
+type ListPinsParams struct {
+	Limit     int
+	Before    *time.Time
+	WithSaved Optional[bool]
 }
