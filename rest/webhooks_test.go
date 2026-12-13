@@ -25,13 +25,17 @@ func TestParseWebhookURL(t *testing.T) {
 		t.Fatalf("ParsedWebhookURL.String() leaked token: %s", parsed.String())
 	}
 
-	// Self-hosted prefix with http:// allowed explicitly.
+	// Self-hosted prefix with http:// allowed explicitly, and root-level /webhooks/ path.
 	selfHosted, err := rest.ParseWebhookURL("http://localhost:8080/fluxer/api/webhooks/987/"+tok+"/", true)
 	if err != nil {
 		t.Fatalf("ParseWebhookURL self-hosted: %v", err)
 	}
 	if selfHosted.APIBaseURL != "http://localhost:8080/fluxer/api/v1" || selfHosted.WebhookID != 987 {
 		t.Fatalf("unexpected self-hosted parsed webhook: %+v", selfHosted)
+	}
+	rootWH, err := rest.ParseWebhookURL("https://fluxer.com/webhooks/987/"+tok, false)
+	if err != nil || rootWH.APIBaseURL != "https://fluxer.com/v1" {
+		t.Fatalf("ParseWebhookURL root path = %+v, %v", rootWH, err)
 	}
 
 	invalid := []string{
