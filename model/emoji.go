@@ -68,3 +68,53 @@ type ListReactionUsersParams struct {
 	Limit int
 	After Snowflake
 }
+
+// GuildEmoji represents a custom Fluxer guild emoji
+// (OpenAPI 3.1.0 GuildEmojiResponse / GuildEmojiWithUserResponse).
+type GuildEmoji struct {
+	ID       Snowflake `json:"id"`
+	Name     string    `json:"name"`
+	Animated bool      `json:"animated,omitempty"`
+	NSFW     bool      `json:"nsfw,omitempty"`
+	User     *User     `json:"user,omitempty"`
+}
+
+// Mention returns Fluxer's inline message formatting for a custom emoji:
+// `<:name:id>` for static emojis or `<a:name:id>` for animated emojis.
+func (e GuildEmoji) Mention() string {
+	if e.Animated {
+		return "<a:" + e.Name + ":" + e.ID.String() + ">"
+	}
+	return "<:" + e.Name + ":" + e.ID.String() + ">"
+}
+
+// ReactionEmoji converts GuildEmoji into a ReactionEmoji suitable for reaction
+// endpoints.
+func (e GuildEmoji) ReactionEmoji() ReactionEmoji {
+	id := e.ID
+	return ReactionEmoji{ID: &id, Name: e.Name, Animated: e.Animated}
+}
+
+// GuildEmojiMetadata represents public emoji metadata returned by
+// GET /v1/emojis/{emoji_id}/metadata.
+type GuildEmojiMetadata struct {
+	ID           Snowflake `json:"id"`
+	GuildID      Snowflake `json:"guild_id"`
+	Name         string    `json:"name"`
+	Animated     bool      `json:"animated"`
+	AllowCloning bool      `json:"allow_cloning"`
+}
+
+// CreateGuildEmojiParams is the JSON body for
+// POST /v1/guilds/{guild_id}/emojis (OpenAPI 3.1.0 GuildEmojiCreateRequest).
+// Image must be a base64 data URI (e.g. "data:image/png;base64,...").
+type CreateGuildEmojiParams struct {
+	Name  string `json:"name"`
+	Image string `json:"image"`
+}
+
+// ModifyGuildEmojiParams is the JSON body for
+// PATCH /v1/guilds/{guild_id}/emojis/{emoji_id} (OpenAPI 3.1.0 GuildEmojiUpdateRequest).
+type ModifyGuildEmojiParams struct {
+	Name string `json:"name"`
+}

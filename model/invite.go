@@ -42,3 +42,16 @@ type CreateInviteParams struct {
 	Unique    Nullable[bool]  `json:"unique,omitzero"`
 	Temporary Nullable[bool]  `json:"temporary,omitzero"`
 }
+
+// VanityURL represents a guild's vanity invite configuration
+// (OpenAPI 3.1.0 GuildVanityURLResponse / GuildVanityURLUpdateResponse).
+type VanityURL struct {
+	Code *string `json:"code,omitempty"`
+	Uses int32   `json:"uses,omitempty"`
+}
+
+// ModifyVanityURLParams is the JSON body for
+// PATCH /v1/guilds/{guild_id}/vanity-url (OpenAPI 3.1.0 GuildVanityURLUpdateRequest).
+type ModifyVanityURLParams struct {
+	Code Nullable[string] `json:"code,omitzero"`
+}
