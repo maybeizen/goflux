@@ -76,6 +76,11 @@ func NewRegistry() *Registry {
 			"USER_UPDATE":                   func() Event { return &UserUpdate{} },
 			"PRESENCE_UPDATE":               func() Event { return &PresenceUpdate{} },
 			"TYPING_START":                  func() Event { return &TypingStart{} },
+			"WEBHOOKS_UPDATE":               func() Event { return &WebhooksUpdate{} },
+			"INVITE_CREATE":                 func() Event { return &InviteCreate{} },
+			"INVITE_DELETE":                 func() Event { return &InviteDelete{} },
+			"GUILD_EMOJIS_UPDATE":           func() Event { return &GuildEmojisUpdate{} },
+			"GUILD_STICKERS_UPDATE":         func() Event { return &GuildStickersUpdate{} },
 		},
 	}
 	return r

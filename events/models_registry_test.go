@@ -41,6 +41,11 @@ func TestAllEventMetadata(t *testing.T) {
 		{&UserUpdate{}, "USER_UPDATE"},
 		{&PresenceUpdate{}, "PRESENCE_UPDATE"},
 		{&TypingStart{}, "TYPING_START"},
+		{&WebhooksUpdate{}, "WEBHOOKS_UPDATE"},
+		{&InviteCreate{}, "INVITE_CREATE"},
+		{&InviteDelete{}, "INVITE_DELETE"},
+		{&GuildEmojisUpdate{}, "GUILD_EMOJIS_UPDATE"},
+		{&GuildStickersUpdate{}, "GUILD_STICKERS_UPDATE"},
 		{&RawEvent{Type: "CUSTOM"}, "CUSTOM"},
 	}
 
@@ -370,6 +375,56 @@ func TestRegistryDecodeKnownEvents(t *testing.T) {
 				tp, ok := ev.(*TypingStart)
 				if !ok || tp.ChannelID != 300 || tp.UserID != 101 || tp.Timestamp != 1700000000 {
 					t.Fatalf("unexpected TypingStart: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "WEBHOOKS_UPDATE",
+			data: `{"guild_id":"400","channel_id":"300"}`,
+			check: func(t *testing.T, ev Event) {
+				w, ok := ev.(*WebhooksUpdate)
+				if !ok || w.GuildID != 400 || w.ChannelID != 300 {
+					t.Fatalf("unexpected WebhooksUpdate: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "INVITE_CREATE",
+			data: `{"channel_id":"300","guild_id":"400","code":"abc123","max_uses":5}`,
+			check: func(t *testing.T, ev Event) {
+				inv, ok := ev.(*InviteCreate)
+				if !ok || inv.Code != "abc123" || inv.MaxUses != 5 {
+					t.Fatalf("unexpected InviteCreate: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "INVITE_DELETE",
+			data: `{"channel_id":"300","guild_id":"400","code":"abc123"}`,
+			check: func(t *testing.T, ev Event) {
+				inv, ok := ev.(*InviteDelete)
+				if !ok || inv.Code != "abc123" {
+					t.Fatalf("unexpected InviteDelete: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "GUILD_EMOJIS_UPDATE",
+			data: `{"guild_id":"400","emojis":[{"id":"500","name":"flux"}]}`,
+			check: func(t *testing.T, ev Event) {
+				eu, ok := ev.(*GuildEmojisUpdate)
+				if !ok || eu.GuildID != 400 || len(eu.Emojis) != 1 {
+					t.Fatalf("unexpected GuildEmojisUpdate: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "GUILD_STICKERS_UPDATE",
+			data: `{"guild_id":"400","stickers":[{"id":"600","name":"wave"}]}`,
+			check: func(t *testing.T, ev Event) {
+				su, ok := ev.(*GuildStickersUpdate)
+				if !ok || su.GuildID != 400 || len(su.Stickers) != 1 {
+					t.Fatalf("unexpected GuildStickersUpdate: %+v", ev)
 				}
 			},
 		},
