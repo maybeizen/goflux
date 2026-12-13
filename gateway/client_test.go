@@ -383,7 +383,7 @@ func TestClientReconnectResumeInvalidSessionAndHeartbeatTimeout(t *testing.T) {
 	}
 
 	// Prepare conn2 for Resume -> RESUMED -> then op:7 Reconnect!
-	conn2.push(`{"op":10,"d":{"heartbeat_interval":10000}}`)
+	conn2.push(`{"op":10,"d":{"heartbeat_interval":60000}}`)
 	go func() {
 		resumeFrame := <-conn2.outCh
 		if !strings.Contains(string(resumeFrame.data), `"op":6`) || !strings.Contains(string(resumeFrame.data), `"sess-A"`) {
@@ -394,7 +394,7 @@ func TestClientReconnectResumeInvalidSessionAndHeartbeatTimeout(t *testing.T) {
 	}()
 
 	// Prepare conn3: Hello -> Resume -> op:9 Invalid Session (d:false) -> client re-Identifies on open socket -> READY!
-	conn3.push(`{"op":10,"d":{"heartbeat_interval":10000}}`)
+	conn3.push(`{"op":10,"d":{"heartbeat_interval":60000}}`)
 	go func() {
 		<-conn3.outCh // Resume
 		conn3.push(`{"op":9,"d":false}`)
@@ -405,15 +405,22 @@ func TestClientReconnectResumeInvalidSessionAndHeartbeatTimeout(t *testing.T) {
 		conn3.push(`{"op":0,"s":1,"t":"READY","d":{"v":1,"session_id":"sess-B","user":{"id":"1","username":"b","discriminator":"0001"}}}`)
 	}()
 
-	// Advance clock for 2nd heartbeat (missed ACK -> timeout) + 1s backoff for conn2.
-	<-clk.WaitNotifications() // 10s on conn1
-	clk.Advance(10 * time.Second)
-	<-clk.WaitNotifications() // 1s backoff before conn2
-	clk.Advance(time.Second)
-
-	if typ := <-readyCount; typ != "RESUMED" {
-		t.Fatalf("second event = %q, want RESUMED", typ)
+	// Advance clock for 2nd heartbeat (missed ACK -> timeout on conn1, 10s) + 1s backoff for conn2,
+	// without triggering conn2/conn3's 60s heartbeat timers.
+	for {
+		select {
+		case typ := <-readyCount:
+			if typ != "RESUMED" {
+				t.Fatalf("second event = %q, want RESUMED", typ)
+			}
+			goto afterResumed
+		case d := <-clk.WaitNotifications():
+			if d <= 10*time.Second {
+				clk.Advance(d)
+			}
+		}
 	}
+afterResumed:
 
 	// Backoff before conn3 (after op:7 Reconnect).
 	<-clk.WaitNotifications() // 1s backoff before conn3 (or conn2 hb)
