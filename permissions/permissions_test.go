@@ -144,6 +144,10 @@ func TestRoleHierarchyAndManagementHelpers(t *testing.T) {
 	if permissions.CanManageMember(guild, roles, noAssignedRoles, targetLow) {
 		t.Fatal("actor without roles cannot manage member")
 	}
+	onlyEveryone := model.Member{User: &model.User{ID: 8}, Roles: []model.Snowflake{100}}
+	if permissions.CanManageMember(guild, roles, onlyEveryone, targetNoRoles) {
+		t.Fatal("@everyone role must not outrank a roleless target")
+	}
 	if !permissions.CanManageMember(guild, roles, mod, targetNoRoles) {
 		t.Fatal("actor with role outranks member with no roles")
 	}

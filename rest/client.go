@@ -154,6 +154,7 @@ func New(cfg Config) (*Client, error) {
 	hc.CheckRedirect = func(req *http.Request, via []*http.Request) error {
 		if !sameOrigin(baseOrigin, req.URL) {
 			req.Header.Del("Authorization")
+			req.Header.Del("X-Audit-Log-Reason")
 		}
 		if !allowInsecure && !strings.EqualFold(req.URL.Scheme, "https") {
 			return fmt.Errorf("%w: redirect to %s", discovery.ErrInsecureScheme, req.URL.Scheme)

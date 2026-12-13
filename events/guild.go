@@ -41,6 +41,9 @@ func (g *GuildCreate) UnmarshalJSON(data []byte) error {
 		if g.MemberCount != nil {
 			merged.MemberCount = g.MemberCount
 		}
+		if g.OnlineCount != nil {
+			merged.OnlineCount = g.OnlineCount
+		}
 		merged.Unavailable = g.Unavailable || merged.Unavailable
 		g.Guild = merged
 	}
@@ -66,3 +69,21 @@ type GuildDelete struct {
 
 func (*GuildDelete) EventType() string { return "GUILD_DELETE" }
 func (*GuildDelete) IsLocal() bool     { return false }
+
+// GuildBanAdd represents the Fluxer Gateway GUILD_BAN_ADD dispatch event.
+type GuildBanAdd struct {
+	GuildID model.Snowflake `json:"guild_id"`
+	User    model.User      `json:"user"`
+}
+
+func (*GuildBanAdd) EventType() string { return "GUILD_BAN_ADD" }
+func (*GuildBanAdd) IsLocal() bool     { return false }
+
+// GuildBanRemove represents the Fluxer Gateway GUILD_BAN_REMOVE dispatch event.
+type GuildBanRemove struct {
+	GuildID model.Snowflake `json:"guild_id"`
+	User    model.User      `json:"user"`
+}
+
+func (*GuildBanRemove) EventType() string { return "GUILD_BAN_REMOVE" }
+func (*GuildBanRemove) IsLocal() bool     { return false }

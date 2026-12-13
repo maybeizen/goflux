@@ -62,7 +62,7 @@ func CanManageRole(guild model.Guild, roles []model.Role, actor model.Member, ta
 	if !Base(guild, roles, actor).Has(model.PermissionManageRoles) {
 		return false
 	}
-	highest, ok := HighestRole(roles, actor.Roles)
+	highest, ok := highestNonEveryoneRole(guild.ID, roles, actor.Roles)
 	if !ok {
 		return false
 	}
@@ -84,13 +84,26 @@ func CanManageMember(guild model.Guild, roles []model.Role, actor, target model.
 	if isOwner(guild, actor) {
 		return true
 	}
-	actorTop, actorHas := HighestRole(roles, actor.Roles)
+	actorTop, actorHas := highestNonEveryoneRole(guild.ID, roles, actor.Roles)
 	if !actorHas {
 		return false
 	}
-	targetTop, targetHas := HighestRole(roles, target.Roles)
+	targetTop, targetHas := highestNonEveryoneRole(guild.ID, roles, target.Roles)
 	if !targetHas {
 		return true
 	}
 	return CompareRoles(actorTop, targetTop) > 0
+}
+
+func highestNonEveryoneRole(guildID model.Snowflake, roles []model.Role, memberRoleIDs []model.Snowflake) (model.Role, bool) {
+	if len(memberRoleIDs) == 0 {
+		return model.Role{}, false
+	}
+	filtered := make([]model.Snowflake, 0, len(memberRoleIDs))
+	for _, id := range memberRoleIDs {
+		if id != guildID {
+			filtered = append(filtered, id)
+		}
+	}
+	return HighestRole(roles, filtered)
 }

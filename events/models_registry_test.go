@@ -26,6 +26,8 @@ func TestAllEventMetadata(t *testing.T) {
 		{&GuildCreate{}, "GUILD_CREATE"},
 		{&GuildUpdate{}, "GUILD_UPDATE"},
 		{&GuildDelete{}, "GUILD_DELETE"},
+		{&GuildBanAdd{}, "GUILD_BAN_ADD"},
+		{&GuildBanRemove{}, "GUILD_BAN_REMOVE"},
 		{&GuildMemberAdd{}, "GUILD_MEMBER_ADD"},
 		{&GuildMemberUpdate{}, "GUILD_MEMBER_UPDATE"},
 		{&GuildMemberRemove{}, "GUILD_MEMBER_REMOVE"},
@@ -193,10 +195,10 @@ func TestRegistryDecodeKnownEvents(t *testing.T) {
 		},
 		{
 			name: "GUILD_CREATE",
-			data: `{"id":"400","member_count":5,"unavailable":true,"roles":[{"id":"500","name":"Admin"}],"channels":[{"id":"300","type":0}],"properties":{"id":"999","name":"Fluxer Guild","owner_id":"101"}}`,
+			data: `{"id":"400","member_count":5,"online_count":3,"unavailable":true,"roles":[{"id":"500","name":"Admin"}],"channels":[{"id":"300","type":0}],"properties":{"id":"999","name":"Fluxer Guild","owner_id":"101"}}`,
 			check: func(t *testing.T, ev Event) {
 				g, ok := ev.(*GuildCreate)
-				if !ok || g.ID != 400 || g.Name != "Fluxer Guild" || g.OwnerID != 101 || len(g.Roles) != 1 || len(g.Channels) != 1 || g.MemberCount == nil || *g.MemberCount != 5 || !g.Unavailable {
+				if !ok || g.ID != 400 || g.Name != "Fluxer Guild" || g.OwnerID != 101 || len(g.Roles) != 1 || len(g.Channels) != 1 || g.MemberCount == nil || *g.MemberCount != 5 || g.OnlineCount == nil || *g.OnlineCount != 3 || !g.Unavailable {
 					t.Fatalf("unexpected GuildCreate: %+v", ev)
 				}
 			},
@@ -218,6 +220,26 @@ func TestRegistryDecodeKnownEvents(t *testing.T) {
 				g, ok := ev.(*GuildDelete)
 				if !ok || g.ID != 400 || !g.Unavailable {
 					t.Fatalf("unexpected GuildDelete: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "GUILD_BAN_ADD",
+			data: `{"guild_id":"400","user":{"id":"101","username":"bad"}}`,
+			check: func(t *testing.T, ev Event) {
+				b, ok := ev.(*GuildBanAdd)
+				if !ok || b.GuildID != 400 || b.User.ID != 101 {
+					t.Fatalf("unexpected GuildBanAdd: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "GUILD_BAN_REMOVE",
+			data: `{"guild_id":"400","user":{"id":"101","username":"bad"}}`,
+			check: func(t *testing.T, ev Event) {
+				b, ok := ev.(*GuildBanRemove)
+				if !ok || b.GuildID != 400 || b.User.ID != 101 {
+					t.Fatalf("unexpected GuildBanRemove: %+v", ev)
 				}
 			},
 		},

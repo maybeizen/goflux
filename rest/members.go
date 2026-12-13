@@ -113,15 +113,17 @@ func (c *Client) GuildMembersAll(ctx context.Context, guildID model.Snowflake, p
 			if m.User != nil && m.User.ID > lastID {
 				lastID = m.User.ID
 			}
+		}
+		if len(page) >= pageSize && lastID <= after {
+			return ErrPaginationStalled
+		}
+		for _, m := range page {
 			if err := fn(m); err != nil {
 				return err
 			}
 		}
 		if len(page) < pageSize {
 			return nil
-		}
-		if lastID <= after {
-			return ErrPaginationStalled
 		}
 		after = lastID
 	}
