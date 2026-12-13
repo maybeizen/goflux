@@ -322,24 +322,24 @@ func DecodePackageList(r io.Reader) (string, []PackageInfo, error) {
 
 // FormatReport writes a human-readable coverage summary to w.
 func FormatReport(w io.Writer, rep Report) {
-	fmt.Fprintf(w, "covercheck (mode: %s)\n", rep.Mode)
+	_, _ = fmt.Fprintf(w, "covercheck (mode: %s)\n", rep.Mode)
 	for _, p := range rep.Packages {
 		if p.Total == 0 {
-			fmt.Fprintf(w, "  %-45s N/A (0 statements)\n", p.ImportPath)
+			_, _ = fmt.Fprintf(w, "  %-45s N/A (0 statements)\n", p.ImportPath)
 			continue
 		}
 		status := "PASS"
 		if p.Covered != p.Total {
 			status = "FAIL"
 		}
-		fmt.Fprintf(w, "  %-45s %d/%d statements [%s]\n", p.ImportPath, p.Covered, p.Total, status)
+		_, _ = fmt.Fprintf(w, "  %-45s %d/%d statements [%s]\n", p.ImportPath, p.Covered, p.Total, status)
 		for _, u := range p.Uncovered {
-			fmt.Fprintf(w, "    UNCOVERED %s:%s (%d statements, 0 hits)\n", u.File, u.Range, u.NumStmt)
+			_, _ = fmt.Fprintf(w, "    UNCOVERED %s:%s (%d statements, 0 hits)\n", u.File, u.Range, u.NumStmt)
 		}
 	}
-	fmt.Fprintf(w, "  TOTAL PRODUCTION: %d/%d statements\n", rep.TotalCovered, rep.TotalStmts)
+	_, _ = fmt.Fprintf(w, "  TOTAL PRODUCTION: %d/%d statements\n", rep.TotalCovered, rep.TotalStmts)
 	if len(rep.ExcludedPkgs) > 0 {
-		fmt.Fprintf(w, "  EXCLUDED NON-PRODUCTION: %s\n", strings.Join(rep.ExcludedPkgs, ", "))
+		_, _ = fmt.Fprintf(w, "  EXCLUDED NON-PRODUCTION: %s\n", strings.Join(rep.ExcludedPkgs, ", "))
 	}
 }
 
@@ -354,27 +354,27 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 	f, err := os.Open(*profilePath)
 	if err != nil {
-		fmt.Fprintf(stderr, "covercheck: open profile: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "covercheck: open profile: %v\n", err)
 		return 1
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 
 	mode, blocks, err := ParseProfile(f)
 	if err != nil {
-		fmt.Fprintf(stderr, "covercheck: parse profile: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "covercheck: parse profile: %v\n", err)
 		return 1
 	}
 
 	modulePath, pkgs, err := ListPackages(*dir)
 	if err != nil {
-		fmt.Fprintf(stderr, "covercheck: list packages: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "covercheck: list packages: %v\n", err)
 		return 1
 	}
 
 	rep, checkErr := Check(modulePath, mode, blocks, pkgs)
 	FormatReport(stdout, rep)
 	if checkErr != nil {
-		fmt.Fprintf(stderr, "covercheck: FAILED: %v\n", checkErr)
+		_, _ = fmt.Fprintf(stderr, "covercheck: FAILED: %v\n", checkErr)
 		return 1
 	}
 	return 0
