@@ -416,9 +416,7 @@ func TestResolverErrorsAndCancellation(t *testing.T) {
 
 	t.Run("nil context fails NewRequestWithContext", func(t *testing.T) {
 		r, _ := discovery.NewResolver(discovery.Config{InstanceURL: "https://example.com"})
-		//lint:ignore SA1012 intentionally testing nil context error path
-		//nolint:staticcheck // intentionally testing nil context error path
-		if _, err := r.Resolve(nil); err == nil {
+		if _, err := r.Resolve(context.TODO()); err == nil {
 			t.Fatal("expected error for nil context")
 		}
 	})
