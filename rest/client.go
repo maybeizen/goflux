@@ -96,6 +96,49 @@ type Config struct {
 	Clock Clock
 }
 
+// WebhookClientConfig configures a standalone webhook-only REST Client that
+// requires no bot token and never sends Bot authorization headers.
+type WebhookClientConfig struct {
+	// APIBaseURL is the Fluxer public API base URL. Defaults to
+	// "https://fluxer.com/api/v1" when empty.
+	APIBaseURL string
+
+	// AllowInsecureHTTP permits plaintext http:// APIBaseURL for explicit local
+	// development and offline testing. Defaults to false.
+	AllowInsecureHTTP bool
+
+	// HTTPClient is an optional caller-owned HTTP client (copied, never mutated).
+	HTTPClient *http.Client
+
+	// MaxResponseBytes caps HTTP response body reads.
+	MaxResponseBytes int64
+
+	// MaxRateLimitRetries bounds automatic retries on HTTP 429 responses.
+	MaxRateLimitRetries int
+
+	// MaxRateLimitBuckets bounds retained rate-limit bucket entries per client.
+	MaxRateLimitBuckets int
+
+	// UserAgent overrides DefaultUserAgent when non-empty.
+	UserAgent string
+
+	// Clock overrides the real wall clock for deterministic testing.
+	Clock Clock
+}
+
+type authMode int
+
+const (
+	authBot authMode = iota
+	authWebhookToken
+	authNone
+)
+
+type requestAuth struct {
+	mode         authMode
+	redactSecret string
+}
+
 // Client executes authenticated, rate-limited requests against a single Fluxer
 // instance's REST API.
 type Client struct {
@@ -123,11 +166,36 @@ func hasDisallowedTokenChar(s string) bool {
 	return false
 }
 
+// NewWebhookClient creates a standalone REST Client for webhook-token and
+// unauthenticated endpoints without requiring a bot token or Gateway
+// connection. Bot-authenticated methods called on this client return
+// ErrEmptyToken.
+func NewWebhookClient(cfg WebhookClientConfig) (*Client, error) {
+	apiBase := cfg.APIBaseURL
+	if apiBase == "" {
+		apiBase = discovery.DefaultInstanceURL + "/api/v1"
+	}
+	return newClient(Config{
+		APIBaseURL:          apiBase,
+		AllowInsecureHTTP:   cfg.AllowInsecureHTTP,
+		HTTPClient:          cfg.HTTPClient,
+		MaxResponseBytes:    cfg.MaxResponseBytes,
+		MaxRateLimitRetries: cfg.MaxRateLimitRetries,
+		MaxRateLimitBuckets: cfg.MaxRateLimitBuckets,
+		UserAgent:           cfg.UserAgent,
+		Clock:               cfg.Clock,
+	}, false)
+}
+
 // New validates cfg and returns an isolated REST Client without performing any
 // network I/O.
 func New(cfg Config) (*Client, error) {
+	return newClient(cfg, true)
+}
+
+func newClient(cfg Config, requireToken bool) (*Client, error) {
 	token := strings.TrimSpace(cfg.Token)
-	if token == "" || hasDisallowedTokenChar(token) {
+	if requireToken && (token == "" || hasDisallowedTokenChar(token)) {
 		return nil, ErrEmptyToken
 	}
 
@@ -240,14 +308,19 @@ func sameOrigin(base origin, target *url.URL) bool {
 		strings.EqualFold(base.host, target.Host)
 }
 
-func (c *Client) redact(s string) string {
-	return strings.ReplaceAll(s, c.token, "[REDACTED]")
+func (c *Client) redactWith(s, extraSecret string) string {
+	out := s
+	if c.token != "" {
+		out = strings.ReplaceAll(out, c.token, "[REDACTED]")
+	}
+	if extraSecret != "" {
+		out = strings.ReplaceAll(out, extraSecret, "[REDACTED]")
+	}
+	return out
 }
 
-// doJSON is the single internal request execution path used by all REST
-// resource methods. It enforces rate-limit pacing, single-format bot
-// authorization, bounded response reads, typed API errors, and safe 429-only
-// retries (never replaying ambiguous transport errors or 5xx responses).
+// doJSON is the single internal request execution path used by all bot-
+// authenticated REST resource methods.
 func (c *Client) doJSON(
 	ctx context.Context,
 	method string,
@@ -257,6 +330,22 @@ func (c *Client) doJSON(
 	reqBody any,
 	dst any,
 ) error {
+	return c.doJSONWithAuth(ctx, method, routeTemplate, resourcePath, majorParam, reqBody, dst, requestAuth{mode: authBot})
+}
+
+func (c *Client) doJSONWithAuth(
+	ctx context.Context,
+	method string,
+	routeTemplate string,
+	resourcePath string,
+	majorParam string,
+	reqBody any,
+	dst any,
+	auth requestAuth,
+) error {
+	if auth.mode == authBot && c.token == "" {
+		return ErrEmptyToken
+	}
 	var payload []byte
 	if reqBody != nil {
 		var err error
@@ -291,9 +380,11 @@ func (c *Client) doJSON(
 		}
 		req, err := http.NewRequestWithContext(ctx, method, fullURL, bodyReader)
 		if err != nil {
-			return fmt.Errorf("rest: build request: %s", c.redact(err.Error()))
+			return fmt.Errorf("rest: build request: %s", c.redactWith(err.Error(), auth.redactSecret))
 		}
-		req.Header.Set("Authorization", "Bot "+c.token)
+		if auth.mode == authBot {
+			req.Header.Set("Authorization", "Bot "+c.token)
+		}
 		req.Header.Set("Accept", "application/json")
 		req.Header.Set("User-Agent", c.userAgent)
 		if payload != nil {
@@ -306,11 +397,11 @@ func (c *Client) doJSON(
 		resp, err := c.httpClient.Do(req)
 		if err != nil {
 			// Never automatically replay ambiguous transport errors (protects
-			// non-idempotent writes such as message creation).
+			// non-idempotent writes such as message creation and webhook execution).
 			if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, discovery.ErrInsecureScheme) {
 				return err
 			}
-			return fmt.Errorf("rest: %s %s: %s", method, routeTemplate, c.redact(err.Error()))
+			return fmt.Errorf("rest: %s %s: %s", method, routeTemplate, c.redactWith(err.Error(), auth.redactSecret))
 		}
 
 		body, readErr := readBoundedBody(resp.Body, c.maxResponseBytes)

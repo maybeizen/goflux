@@ -176,6 +176,23 @@ func (c *Client) doMultipart(
 	files []File,
 	dst any,
 ) error {
+	return c.doMultipartWithAuth(ctx, method, routeTemplate, resourcePath, majorParam, payloadObj, files, dst, requestAuth{mode: authBot})
+}
+
+func (c *Client) doMultipartWithAuth(
+	ctx context.Context,
+	method string,
+	routeTemplate string,
+	resourcePath string,
+	majorParam string,
+	payloadObj any,
+	files []File,
+	dst any,
+	auth requestAuth,
+) error {
+	if auth.mode == authBot && c.token == "" {
+		return ErrEmptyToken
+	}
 	if err := validateFiles(files); err != nil {
 		return err
 	}
@@ -212,9 +229,11 @@ func (c *Client) doMultipart(
 		if err != nil {
 			_ = pr.Close()
 			<-writeDone
-			return fmt.Errorf("rest: build multipart request: %s", c.redact(err.Error()))
+			return fmt.Errorf("rest: build multipart request: %s", c.redactWith(err.Error(), auth.redactSecret))
 		}
-		req.Header.Set("Authorization", "Bot "+c.token)
+		if auth.mode == authBot {
+			req.Header.Set("Authorization", "Bot "+c.token)
+		}
 		req.Header.Set("Accept", "application/json")
 		req.Header.Set("User-Agent", c.userAgent)
 		req.Header.Set("Content-Type", contentType)
@@ -227,7 +246,7 @@ func (c *Client) doMultipart(
 			if errors.Is(doErr, context.Canceled) || errors.Is(doErr, context.DeadlineExceeded) || errors.Is(doErr, discovery.ErrInsecureScheme) {
 				return doErr
 			}
-			return fmt.Errorf("rest: %s %s: %s", method, routeTemplate, c.redact(doErr.Error()))
+			return fmt.Errorf("rest: %s %s: %s", method, routeTemplate, c.redactWith(doErr.Error(), auth.redactSecret))
 		}
 
 		body, readErr := readBoundedBody(resp.Body, c.maxResponseBytes)
