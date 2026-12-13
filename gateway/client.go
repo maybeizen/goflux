@@ -53,6 +53,21 @@ func (c *Client) Snapshot() SessionSnapshot {
 	return c.state.snapshot()
 }
 
+// Done returns a channel that is closed when the active Gateway supervisor
+// exits (due to Close or a terminal error). If the client is not currently
+// open, Done returns an already-closed channel.
+func (c *Client) Done() <-chan struct{} {
+	c.mu.Lock()
+	ch := c.doneCh
+	c.mu.Unlock()
+	if ch == nil {
+		closed := make(chan struct{})
+		close(closed)
+		return closed
+	}
+	return ch
+}
+
 // Open starts the Gateway lifecycle and blocks until the initial session
 // reaches READY, a fatal error occurs, or ctx is canceled.
 //

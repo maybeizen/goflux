@@ -674,3 +674,41 @@ func TestClientFatalCloseMaxAttemptsAndEdgeFailures(t *testing.T) {
 		}
 	})
 }
+
+func TestClientDone(t *testing.T) {
+	fc := newFakeConn()
+	fc.push(`{"op":10,"d":{"heartbeat_interval":60000}}`)
+	fc.push(`{"op":0,"t":"READY","s":1,"d":{"session_id":"s1"}}`)
+
+	c, err := gateway.New(
+		gateway.WithToken("tok"),
+		gateway.WithClock(testkit.NewFakeClock(time.Unix(0, 0))),
+		gateway.WithDialer(dialerFunc(func(_ context.Context, _ string) (gateway.Conn, error) {
+			return fc, nil
+		})),
+	)
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	// Before Open, Done returns an already-closed channel.
+	select {
+	case <-c.Done():
+	default:
+		t.Fatal("expected Done() closed before Open")
+	}
+
+	if err := c.Open(context.Background()); err != nil {
+		t.Fatalf("Open: %v", err)
+	}
+	done := c.Done()
+	select {
+	case <-done:
+		t.Fatal("expected Done() open while client is running")
+	default:
+	}
+
+	if err := c.Close(); err != nil {
+		t.Fatalf("Close: %v", err)
+	}
+	<-done
+}
