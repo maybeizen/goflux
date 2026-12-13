@@ -416,8 +416,9 @@ func TestResolverErrorsAndCancellation(t *testing.T) {
 
 	t.Run("nil context fails NewRequestWithContext", func(t *testing.T) {
 		r, _ := discovery.NewResolver(discovery.Config{InstanceURL: "https://example.com"})
-		if _, err := r.Resolve(context.TODO()); err == nil {
-			t.Fatal("expected error for nil context")
+		var nilCtx context.Context
+		if _, err := r.Resolve(nilCtx); err == nil || !strings.Contains(err.Error(), "build discovery request") {
+			t.Fatalf("err = %v, want build discovery request error", err)
 		}
 	})
 }

@@ -137,6 +137,9 @@ func (c *Client) ChannelMessageSendWithFiles(
 	if channelID.IsZero() {
 		return nil, ErrInvalidID
 	}
+	if err := validateFiles(files); err != nil {
+		return nil, err
+	}
 	if len(params.Attachments) == 0 {
 		params.Attachments = buildAttachmentMetadata(files)
 	}
@@ -197,6 +200,9 @@ func (c *Client) ChannelMessageEditWithFiles(
 	}
 	if channelID.IsZero() || messageID.IsZero() {
 		return nil, ErrInvalidID
+	}
+	if err := validateFiles(files); err != nil {
+		return nil, err
 	}
 	if !params.Attachments.IsSet() {
 		params.Attachments = model.Some(buildAttachmentMetadata(files))
@@ -301,7 +307,7 @@ func (c *Client) ChannelMessagesPinned(
 		q.Set("limit", strconv.Itoa(params.Limit))
 	}
 	if params.Before != nil {
-		q.Set("before", params.Before.UTC().Format(time.RFC3339))
+		q.Set("before", params.Before.UTC().Format(time.RFC3339Nano))
 	}
 	if v, ok := params.WithSaved.Value(); ok {
 		q.Set("with_saved", strconv.FormatBool(v))

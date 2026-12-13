@@ -144,6 +144,8 @@ func FuzzEncodeEmojiSegment(f *testing.F) {
 	f.Add("👍")
 	f.Add("👨‍👩‍👧‍👦")
 	f.Add("party")
+	f.Add(".")
+	f.Add("..")
 	f.Add("../etc/passwd")
 	f.Add("a?b=1#c")
 
@@ -152,7 +154,7 @@ func FuzzEncodeEmojiSegment(f *testing.F) {
 		if err != nil {
 			return
 		}
-		if seg == "" || strings.ContainsAny(seg, "/\\?#") {
+		if seg == "" || seg == "." || seg == ".." || strings.ContainsAny(seg, "/\\?#") {
 			t.Fatalf("encodeEmojiSegment(%q) produced unsafe path segment %q", name, seg)
 		}
 	})

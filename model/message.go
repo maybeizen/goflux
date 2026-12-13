@@ -6,7 +6,7 @@ import (
 )
 
 // ErrEmptyMessageContent is returned when CreateMessageParams.Validate is
-// called with empty content in this text-only Phase 1A message creation slice.
+// called with empty content, no embeds, and no attachments.
 var ErrEmptyMessageContent = errors.New("model: message content must not be empty")
 
 // MessageType identifies the kind of Fluxer message.
@@ -112,7 +112,7 @@ type Message struct {
 // POST /v1/channels/{channel_id}/messages (MessageRequestSchema).
 //
 // Supported fields include text Content, Embeds, Attachments metadata (paired
-// with multipart file uploads in rest.Client.ChannelMessageSendComplex),
+// with multipart file uploads in rest.Client.ChannelMessageSendWithFiles),
 // MessageReference (replies/forwards), AllowedMentions, TTS, Flags, and Nonce.
 type CreateMessageParams struct {
 	Content          string                 `json:"content,omitempty"`

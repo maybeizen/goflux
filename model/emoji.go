@@ -36,7 +36,7 @@ func (e ReactionEmoji) APIName() (string, error) {
 		}
 		return name + ":" + e.ID.String(), nil
 	}
-	if e.Name == "" || hasUnsafeEmojiChar(e.Name) {
+	if e.Name == "" || e.Name == "." || e.Name == ".." || hasUnsafeEmojiChar(e.Name) {
 		return "", ErrInvalidEmoji
 	}
 	return e.Name, nil

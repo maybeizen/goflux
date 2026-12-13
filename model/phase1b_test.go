@@ -79,6 +79,8 @@ func TestReactionEmojiAPIName(t *testing.T) {
 		{name: "custom name+id", emoji: model.ReactionEmoji{ID: &id, Name: "party"}, want: "party:123456789"},
 		{name: "custom id only", emoji: model.ReactionEmoji{ID: &id}, want: "123456789"},
 		{name: "empty", emoji: model.ReactionEmoji{}, wantErr: model.ErrInvalidEmoji},
+		{name: "dot traversal", emoji: model.ReactionEmoji{Name: "."}, wantErr: model.ErrInvalidEmoji},
+		{name: "dotdot traversal", emoji: model.ReactionEmoji{Name: ".."}, wantErr: model.ErrInvalidEmoji},
 		{name: "slash in unicode", emoji: model.ReactionEmoji{Name: "../x"}, wantErr: model.ErrInvalidEmoji},
 		{name: "space in custom", emoji: model.ReactionEmoji{ID: &id, Name: "bad name"}, wantErr: model.ErrInvalidEmoji},
 		{name: "control char", emoji: model.ReactionEmoji{Name: "a\x7fb"}, wantErr: model.ErrInvalidEmoji},

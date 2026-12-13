@@ -213,6 +213,9 @@ func TestMessageEndpointsFullSuite(t *testing.T) {
 	if _, err := c.ChannelMessageSendWithFiles(context.Background(), 0, model.CreateMessageParams{Content: "x"}, []rest.File{{Name: "a.txt", Reader: strings.NewReader("hi")}}); !errors.Is(err, rest.ErrInvalidID) {
 		t.Fatalf("SendWithFiles(0) = %v", err)
 	}
+	if _, err := c.ChannelMessageSendWithFiles(context.Background(), chID, model.CreateMessageParams{Content: "x"}, []rest.File{{Name: "a.txt", Reader: nil}}); !errors.Is(err, rest.ErrInvalidFile) {
+		t.Fatalf("SendWithFiles(nil reader) = %v", err)
+	}
 	if _, err := c.ChannelMessageSendWithFiles(context.Background(), badCh, model.CreateMessageParams{Content: "x"}, []rest.File{{Name: "a.txt", Reader: strings.NewReader("hi")}}); !errors.Is(err, &model.APIError{StatusCode: 404}) {
 		t.Fatalf("SendWithFiles(404) = %v", err)
 	}
@@ -241,6 +244,9 @@ func TestMessageEndpointsFullSuite(t *testing.T) {
 	}
 	if _, err := c.ChannelMessageEditWithFiles(context.Background(), 0, msgID, model.EditMessageParams{}, []rest.File{{Name: "b.txt", Reader: strings.NewReader("hi")}}); !errors.Is(err, rest.ErrInvalidID) {
 		t.Fatalf("EditWithFiles(0) = %v", err)
+	}
+	if _, err := c.ChannelMessageEditWithFiles(context.Background(), chID, msgID, model.EditMessageParams{}, []rest.File{{Name: "b.txt", Reader: nil}}); !errors.Is(err, rest.ErrInvalidFile) {
+		t.Fatalf("EditWithFiles(nil reader) = %v", err)
 	}
 	if _, err := c.ChannelMessageEditWithFiles(context.Background(), badCh, msgID, model.EditMessageParams{}, []rest.File{{Name: "b.txt", Reader: strings.NewReader("hi")}}); !errors.Is(err, &model.APIError{StatusCode: 404}) {
 		t.Fatalf("EditWithFiles(404) = %v", err)

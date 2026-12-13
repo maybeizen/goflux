@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/maybeizen/goflux/discovery"
 	"github.com/maybeizen/goflux/model"
 )
 
@@ -42,6 +43,15 @@ type File struct {
 	Reader      io.Reader
 }
 
+func hasControlChar(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] < 0x20 || s[i] == 0x7f {
+			return true
+		}
+	}
+	return false
+}
+
 func validateFiles(files []File) error {
 	if len(files) > MaxMultipartFiles {
 		return fmt.Errorf("%w: %d files exceeds maximum %d", ErrInvalidFile, len(files), MaxMultipartFiles)
@@ -51,10 +61,10 @@ func validateFiles(files []File) error {
 			return fmt.Errorf("%w: file[%d] reader is nil", ErrInvalidFile, i)
 		}
 		name := f.effectiveName()
-		if len(name) == 0 || len(name) > 255 || strings.ContainsAny(name, "/\\\r\n\"") {
+		if len(name) == 0 || len(name) > 255 || strings.ContainsAny(name, "/\\\"") || hasControlChar(name) {
 			return fmt.Errorf("%w: file[%d] invalid filename %q", ErrInvalidFile, i, f.Name)
 		}
-		if strings.ContainsAny(f.ContentType, "\r\n") {
+		if hasControlChar(f.ContentType) {
 			return fmt.Errorf("%w: file[%d] invalid content type", ErrInvalidFile, i)
 		}
 	}
@@ -214,7 +224,7 @@ func (c *Client) doMultipart(
 		<-writeDone
 
 		if doErr != nil {
-			if errors.Is(doErr, context.Canceled) || errors.Is(doErr, context.DeadlineExceeded) || errors.Is(doErr, ErrInvalidFile) {
+			if errors.Is(doErr, context.Canceled) || errors.Is(doErr, context.DeadlineExceeded) || errors.Is(doErr, discovery.ErrInsecureScheme) {
 				return doErr
 			}
 			return fmt.Errorf("rest: %s %s: %s", method, routeTemplate, c.redact(doErr.Error()))

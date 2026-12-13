@@ -49,8 +49,14 @@ func TestValidateFilesAndMultipartStreaming(t *testing.T) {
 	if err := validateFiles([]File{{Name: "../evil.txt", Reader: strings.NewReader("x")}}); !errors.Is(err, ErrInvalidFile) {
 		t.Fatalf("slash filename err = %v, want ErrInvalidFile", err)
 	}
+	if err := validateFiles([]File{{Name: "nul\x00.txt", Reader: strings.NewReader("x")}}); !errors.Is(err, ErrInvalidFile) {
+		t.Fatalf("nul filename err = %v, want ErrInvalidFile", err)
+	}
 	if err := validateFiles([]File{{Name: "a.txt", ContentType: "text/plain\r\nX-Inject: 1", Reader: strings.NewReader("x")}}); !errors.Is(err, ErrInvalidFile) {
 		t.Fatalf("crlf content-type err = %v, want ErrInvalidFile", err)
+	}
+	if err := validateFiles([]File{{Name: "a.txt", ContentType: "text/plain\x00", Reader: strings.NewReader("x")}}); !errors.Is(err, ErrInvalidFile) {
+		t.Fatalf("nul content-type err = %v, want ErrInvalidFile", err)
 	}
 
 	// Spoiler prefix & flags metadata.
