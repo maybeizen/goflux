@@ -12,38 +12,35 @@
 | `P0-BOOT-002` | P0 | Lead / Integrator | `d468caa` | `dev` (root) | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `.gitignore`, `.editorconfig`, `.env.example`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/README.md`, `go.mod`, `docs/development/tasks.md` | `P0-RES-001` | `INTEGRATED` | `99fe93d` |
 | `P0-GATE-003` | P0 | Lead / Integrator | `99fe93d` | `dev` (root) | `tools/covercheck/*`, `Makefile`, `.github/workflows/ci.yml` | `P0-BOOT-002` | `INTEGRATED` | `edf6f49`, `a687872` |
 | `P0-MOD-004` | P0 | Lead / Integrator | `a687872` | `dev` (root) | `model/*`, `examples/modelcheck/*` | `P0-GATE-003` | `INTEGRATED` | `f1312e5` |
-| `P1A-MOD-001` | P1 | Lead / Integrator | `15ad52e` | `dev` (root) | `model/{user,channel,message,resource_test}.go` | `P0-MOD-004` | `INTEGRATED` | `d732907`, `2212db7` |
-| `P1A-DISC-001` | P1 | Lead / Integrator | `d732907` | `dev` (root) | `internal/clock/*`, `internal/testkit/clock.go`, `discovery/*` | `P1A-MOD-001` | `INTEGRATED` | `0651b04`, `75bec89` |
-| `P1A-RL-001` | P1 | Lead / Integrator | `0651b04` | `dev` (root) | `internal/ratelimit/*` | `P1A-DISC-001` | `INTEGRATED` | `872a325`, `75bec89` |
-| `P1A-REST-001` | P1 | Lead / Integrator | `872a325` | `dev` (root) | `rest/{client,users,channels,messages}*`, `examples/rest/*`, `docs/api/coverage.*` | `P1A-RL-001` | `INTEGRATED` | `77b5f8e`, `d4e540b`, `9cfe477`, `bb59431`, `75bec89` |
-| `P1B-MOD-001` | P1 | Lead / Integrator | `308a859` | `dev` (root) | `model/{embed,attachment,emoji,permission,invite,message,channel,phase1b_test}.go` | `P1A-REST-001` | `INTEGRATED` | `02a5d1b`, `51ad786` |
-| `P1B-MP-001` | P1 | Lead / Integrator | `02a5d1b` | `dev` (root) | `rest/{multipart,multipart_test}.go` | `P1B-MOD-001` | `INTEGRATED` | `2cbd821`, `51ad786` |
-| `P1B-MSG-001` | P1 | Lead / Integrator | `2cbd821` | `dev` (root) | `rest/{messages,messages_test}.go` | `P1B-MP-001` | `INTEGRATED` | `964c73f`, `51ad786` |
-| `P1B-CH-001` | P1 | Lead / Integrator | `964c73f` | `dev` (root) | `rest/{channels,invites,channels_invites_test}.go` | `P1B-MSG-001` | `INTEGRATED` | `43d89f1` |
-| `P1B-RXN-001` | P1 | Lead / Integrator | `43d89f1` | `dev` (root) | `rest/{reactions,reactions_test}.go`, `model/emoji.go` | `P1B-CH-001` | `INTEGRATED` | `55d57ab`, `51ad786` |
-| `P1B-EX-001` | P1 | Lead / Integrator | `55d57ab` | `dev` (root) | `examples/{messaging,attachments}/main.go`, `Makefile`, `docs/api/coverage.*` | `P1B-RXN-001` | `INTEGRATED` | `e017685` |
-| `P2A-GW-001` | P2 | Unassigned | `51ad786` | worktree TBD | `rest/gateway.go` (`GET /v1/gateway/bot`), `gateway/*` (`coder/websocket@v1.8.16` behind `Dialer`/`Conn` interface), `events/*` | `P1B-EX-001` | `READY` | — |
+| `P1A-REST` | P1 | Lead / Integrator | `15ad52e` | `dev` (root) | `model/*`, `internal/clock/*`, `discovery/*`, `internal/ratelimit/*`, `rest/*`, `examples/rest/*` | `P0-MOD-004` | `INTEGRATED` | `d732907`..`15c9f89` |
+| `P1B-REST` | P1 | Lead / Integrator | `308a859` | `dev` (root) | `model/*`, `rest/{multipart,messages,channels,invites,reactions}*`, `examples/{messaging,attachments}/*` | `P1A-REST` | `INTEGRATED` | `02a5d1b`..`6d71151` |
+| `P2A-REST-GW` | P2 | Lead / Integrator | `6d71151` | `dev` (root) | `model/gateway.go`, `rest/gateway.go`, `rest/gateway_test.go` | `P1B-REST` | `INTEGRATED` | `f02236f` |
+| `P2A-GW-PROTO` | P2 | Lead / Integrator | `f02236f` | `dev` (root) | `gateway/{doc,opcode,payload,closecode,errors,protocol_test}.go` | `P2A-REST-GW` | `INTEGRATED` | `42b9237` |
+| `P2A-GW-TRANS` | P2 | Lead / Integrator | `42b9237` | `dev` (root) | `go.mod`, `go.sum`, `gateway/{transport,compression}*` | `P2A-GW-PROTO` | `INTEGRATED` | `421d05f` |
+| `P2A-GW-CFG` | P2 | Lead / Integrator | `421d05f` | `dev` (root) | `gateway/{config,session,config_session_test}.go` | `P2A-GW-TRANS` | `INTEGRATED` | `3ffb0ad`, `1e32d32` |
+| `P2A-GW-LIFE` | P2 | Lead / Integrator | `3ffb0ad` | `dev` (root) | `gateway/{client,client_test}.go`, `docs/gateway/overview.md`, `examples/gateway/main.go`, `THIRD_PARTY_NOTICES.md`, `Makefile`, `docs/api/coverage.*` | `P2A-GW-CFG` | `INTEGRATED` | `e14e277`, `ce291bc`, `1e32d32` |
+| `P2B-EVENTS` | P2 | Unassigned | `1e32d32` | worktree TBD | `events/*` (typed dispatch models & registry), root `goflux` `Session` facade (`session.go`, `options.go`, `On...` handlers), `examples/ping/*` | `P2A-GW-LIFE` | `READY` | — |
 
-## Phase 1B Verification Evidence (`2026-12-12`)
+## Phase 2A Verification Evidence (`2026-12-12`)
 
-- **Go toolchain:** `go version go1.27.5 linux/amd64` (zero external runtime dependencies)
-- **Independent second-agent review:** Completed (`research` subagent `43fcb790`) on Phase 1B multipart, messages, channels, invites, reactions, and models. Caught 1 HIGH (`.`/`..` emoji path traversal), 1 MEDIUM (control chars in multipart `File.Name`/`ContentType`), and 4 LOW findings (`RFC3339Nano` pin cursor, `ErrInsecureScheme` passthrough in `doMultipart`, pre-allocation `validateFiles`, stale GoDoc) — all 6 fixed in `51ad786` with regression tests.
-- **`make check`:** exit `0`
+- **Go toolchain:** `go version go1.27.5 linux/amd64`
+- **Direct runtime dependencies pinned:** `github.com/coder/websocket@v1.8.16` (ISC, 0 transitive deps), `github.com/klauspost/compress@v1.20.5` (BSD-3-Clause, 0 transitive deps)
+- **Independent second-agent review:** Completed (`research` subagent `2e1b47d7`) on `gateway/`. Identified 3 HIGH (`ZstdStreamCodec` teardown race with `SendCommand`, untrusted `resume_gateway_url` origin/scheme & poison loop, stale-session sequence corruption) + 1 MEDIUM (`dispatchCh` blocking heartbeat timeout) + 2 LOW findings (concurrent `Close`/`Open` guard, stripping preexisting `compress`/`stream` query params when uncompressed) — all fixed in `1e32d32` with regression tests.
+- **`make check` + `make lint` + `make vuln` + 5x gateway race:** exit `0`
   - `gofmt -l`, `go mod verify`, `go build ./...`, `go vet ./...`: clean
   - `tools/covercheck` (exact integer counters):
     - `github.com/maybeizen/goflux/discovery`: `127/127` statements `[PASS]`
+    - `github.com/maybeizen/goflux/gateway`: `539/539` statements `[PASS]`
     - `github.com/maybeizen/goflux/internal/clock`: `10/10` statements `[PASS]`
     - `github.com/maybeizen/goflux/internal/ratelimit`: `123/123` statements `[PASS]`
     - `github.com/maybeizen/goflux/model`: `133/133` statements `[PASS]`
-    - `github.com/maybeizen/goflux/rest`: `477/477` statements `[PASS]`
-    - **`TOTAL PRODUCTION: 870/870 statements`**
-  - `go test -race -count=1 ./...`: `PASS` across all 6 test packages
-  - Fuzz smoke targets: `FuzzSnowflake` (`697,063` execs), `FuzzPermissions` (`329,726` execs), `FuzzReactionEmoji` (`480,571` execs), `FuzzEncodeEmojiSegment` (`139,685` execs) — all `PASS`
-- **`make lint`:** exit `0` (`staticcheck@v0.8.2`: 0 issues; `golangci-lint@v2.16.0`: `0 issues.`)
-- **`make vuln`:** exit `0` (`govulncheck@v1.11.0`: `No vulnerabilities found.`)
-- **API Coverage:** `29 / 153` bot-applicable REST operations implemented and tested against offline `httptest` contracts (`docs/api/coverage.md`, `docs/api/coverage.json`).
+    - `github.com/maybeizen/goflux/rest`: `481/481` statements `[PASS]`
+    - **`TOTAL PRODUCTION: 1413/1413 statements`**
+  - `go test -race -count=1 ./...` & `go test -race -count=5 ./gateway`: `PASS` across all 7 test packages
+  - Fuzz smoke targets: `FuzzSnowflake` (`702,103`), `FuzzPermissions` (`387,800`), `FuzzReactionEmoji` (`483,399`), `FuzzEncodeEmojiSegment` (`140,960`), `FuzzDecodeEnvelope` (`93,992`), `FuzzBuildGatewayURL` (`74,498`), `FuzzZstdDecompress` (`18,106`) — all `PASS`
+  - `staticcheck@v0.8.2`: 0 issues; `golangci-lint@v2.16.0`: `0 issues.`; `govulncheck@v1.11.0`: `No vulnerabilities found.`
+- **API Coverage:** `30 / 153` bot-applicable REST operations and `10 / 18` Gateway opcodes implemented and tested offline (`docs/api/coverage.md`, `docs/api/coverage.json`).
 
-## Remaining REST Work & Recommendations for Phase 2A
+## Next Milestone (Phase 2B)
 
-- **Remaining REST categories (deferred to Phase 3):** Guilds/members/roles/bans/emojis/stickers, threads/forums/stages, presigned attachment uploads (`/attachments` + `/complete`), webhooks, and user DM management.
-- **Recommended Phase 2A (`P2A-GW-001`):** Add `GET /v1/gateway/bot` in `rest/`, introduce `github.com/coder/websocket@v1.8.16` behind a narrow `gateway.Dialer`/`gateway.Conn` interface (per ADR 0002 & ADR 0005), build deterministic offline fake-WS harness, and implement Gateway v1 lifecycle (`Hello`, `Heartbeat` with post-dispatch `seq` pruning safety, raw-token `Identify` with `ignored_events`, `Ready`, `Resume`, `Reconnect`, typed dispatch events, and root `Session` facade).
+- **`P2B-EVENTS`:** Strongly typed Gateway dispatch event models (`READY`, `RESUMED`, `MESSAGE_CREATE`, `MESSAGE_UPDATE`, `MESSAGE_DELETE`, `CHANNEL_*`, `GUILD_*`, `REACTION_*`), typed handler registration (`OnMessageCreate`, unsubscribe closures, bounded dispatch), root `goflux.Session` facade composing `discovery`, `rest`, and `gateway`, and compilable `!ping` bot example.
