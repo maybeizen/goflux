@@ -81,6 +81,12 @@ func NewRegistry() *Registry {
 			"INVITE_DELETE":                 func() Event { return &InviteDelete{} },
 			"GUILD_EMOJIS_UPDATE":           func() Event { return &GuildEmojisUpdate{} },
 			"GUILD_STICKERS_UPDATE":         func() Event { return &GuildStickersUpdate{} },
+			"THREAD_CREATE":                 func() Event { return &ThreadCreate{} },
+			"THREAD_UPDATE":                 func() Event { return &ThreadUpdate{} },
+			"THREAD_DELETE":                 func() Event { return &ThreadDelete{} },
+			"THREAD_LIST_SYNC":              func() Event { return &ThreadListSync{} },
+			"THREAD_MEMBER_UPDATE":          func() Event { return &ThreadMemberUpdate{} },
+			"THREAD_MEMBERS_UPDATE":         func() Event { return &ThreadMembersUpdate{} },
 		},
 	}
 	return r

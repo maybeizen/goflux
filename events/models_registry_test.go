@@ -46,6 +46,12 @@ func TestAllEventMetadata(t *testing.T) {
 		{&InviteDelete{}, "INVITE_DELETE"},
 		{&GuildEmojisUpdate{}, "GUILD_EMOJIS_UPDATE"},
 		{&GuildStickersUpdate{}, "GUILD_STICKERS_UPDATE"},
+		{&ThreadCreate{}, "THREAD_CREATE"},
+		{&ThreadUpdate{}, "THREAD_UPDATE"},
+		{&ThreadDelete{}, "THREAD_DELETE"},
+		{&ThreadListSync{}, "THREAD_LIST_SYNC"},
+		{&ThreadMemberUpdate{}, "THREAD_MEMBER_UPDATE"},
+		{&ThreadMembersUpdate{}, "THREAD_MEMBERS_UPDATE"},
 		{&RawEvent{Type: "CUSTOM"}, "CUSTOM"},
 	}
 
@@ -425,6 +431,66 @@ func TestRegistryDecodeKnownEvents(t *testing.T) {
 				su, ok := ev.(*GuildStickersUpdate)
 				if !ok || su.GuildID != 400 || len(su.Stickers) != 1 {
 					t.Fatalf("unexpected GuildStickersUpdate: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "THREAD_CREATE",
+			data: `{"id":"700","type":11,"name":"thread","newly_created":true}`,
+			check: func(t *testing.T, ev Event) {
+				tc, ok := ev.(*ThreadCreate)
+				if !ok || tc.ID != 700 || !tc.NewlyCreated {
+					t.Fatalf("unexpected ThreadCreate: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "THREAD_UPDATE",
+			data: `{"id":"700","type":11,"name":"thread2"}`,
+			check: func(t *testing.T, ev Event) {
+				tu, ok := ev.(*ThreadUpdate)
+				if !ok || tu.ID != 700 {
+					t.Fatalf("unexpected ThreadUpdate: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "THREAD_DELETE",
+			data: `{"id":"700","guild_id":"400","parent_id":"300","type":11}`,
+			check: func(t *testing.T, ev Event) {
+				td, ok := ev.(*ThreadDelete)
+				if !ok || td.ID != 700 || td.GuildID != 400 {
+					t.Fatalf("unexpected ThreadDelete: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "THREAD_LIST_SYNC",
+			data: `{"guild_id":"400","threads":[{"id":"700","type":11}],"members":[]}`,
+			check: func(t *testing.T, ev Event) {
+				ts, ok := ev.(*ThreadListSync)
+				if !ok || ts.GuildID != 400 || len(ts.Threads) != 1 {
+					t.Fatalf("unexpected ThreadListSync: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "THREAD_MEMBER_UPDATE",
+			data: `{"id":"700","user_id":"101","guild_id":"400","flags":0}`,
+			check: func(t *testing.T, ev Event) {
+				tm, ok := ev.(*ThreadMemberUpdate)
+				if !ok || tm.ID != 700 || tm.GuildID != 400 {
+					t.Fatalf("unexpected ThreadMemberUpdate: %+v", ev)
+				}
+			},
+		},
+		{
+			name: "THREAD_MEMBERS_UPDATE",
+			data: `{"id":"700","guild_id":"400","member_count":2,"removed_member_ids":["102"]}`,
+			check: func(t *testing.T, ev Event) {
+				tm, ok := ev.(*ThreadMembersUpdate)
+				if !ok || tm.ID != 700 || tm.MemberCount != 2 {
+					t.Fatalf("unexpected ThreadMembersUpdate: %+v", ev)
 				}
 			},
 		},
