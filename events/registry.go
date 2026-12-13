@@ -61,6 +61,8 @@ func NewRegistry() *Registry {
 			"GUILD_CREATE":                  func() Event { return &GuildCreate{} },
 			"GUILD_UPDATE":                  func() Event { return &GuildUpdate{} },
 			"GUILD_DELETE":                  func() Event { return &GuildDelete{} },
+			"GUILD_BAN_ADD":                 func() Event { return &GuildBanAdd{} },
+			"GUILD_BAN_REMOVE":              func() Event { return &GuildBanRemove{} },
 			"GUILD_MEMBER_ADD":              func() Event { return &GuildMemberAdd{} },
 			"GUILD_MEMBER_UPDATE":           func() Event { return &GuildMemberUpdate{} },
 			"GUILD_MEMBER_REMOVE":           func() Event { return &GuildMemberRemove{} },
