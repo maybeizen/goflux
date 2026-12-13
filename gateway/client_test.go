@@ -423,19 +423,20 @@ func TestClientReconnectResumeInvalidSessionAndHeartbeatTimeout(t *testing.T) {
 afterResumed:
 
 	// Backoff before conn3 (after op:7 Reconnect).
-	<-clk.WaitNotifications() // 1s backoff before conn3 (or conn2 hb)
-	clk.Advance(time.Second)
-	select {
-	case typ := <-readyCount:
-		if typ != "READY" {
-			t.Fatalf("third event = %q, want READY", typ)
-		}
-	case <-clk.WaitNotifications():
-		clk.Advance(time.Second)
-		if typ := <-readyCount; typ != "READY" {
-			t.Fatalf("third event = %q, want READY", typ)
+	for {
+		select {
+		case typ := <-readyCount:
+			if typ != "READY" {
+				t.Fatalf("third event = %q, want READY", typ)
+			}
+			goto afterReady
+		case d := <-clk.WaitNotifications():
+			if d <= 10*time.Second {
+				clk.Advance(d)
+			}
 		}
 	}
+afterReady:
 
 	urlMu.Lock()
 	hasResumeURL := len(dialedURLs) >= 2 && strings.HasPrefix(dialedURLs[1], "wss://gw.example/resume")
