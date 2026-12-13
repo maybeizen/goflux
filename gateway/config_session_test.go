@@ -190,6 +190,14 @@ func TestSessionStateAndStrings(t *testing.T) {
 	if _, _, _, ok := ss.resumeInfo(); ok {
 		t.Fatal("resumeInfo after clearSession must be false")
 	}
+
+	// writeCommandLocked propagates codec.Compress errors.
+	c, _ := New(WithToken("tok"))
+	closedCodec := NewZstdStreamCodec(1024)
+	closedCodec.Close()
+	if err := c.writeCommandLocked(context.Background(), nil, closedCodec, OpcodeHeartbeat, nil); err == nil {
+		t.Fatal("expected error writing through closed zstd codec")
+	}
 }
 
 func FuzzBuildGatewayURL(f *testing.F) {
