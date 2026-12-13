@@ -11,7 +11,7 @@ DiscordGo's `event.go` holds `RLock` across synchronous handlers and mutates `on
 ## Decision
 
 1. **Typed event registration:**
-   - Root `Session` exposes typed `On<Event>(func(ctx context.Context, e events.<Event>)) func()` helpers (and a top-level generic helper where useful), returning an idempotent unsubscribe closure `func()`.
+   - Root `goflux.Client` (see ADR 0007) exposes `AddHandler` / `AddHandlerOnce` and top-level generic `goflux.AddHandler[E]` / `goflux.AddHandlerOnce[E]` helpers, returning an idempotent unsubscribe closure `func()`.
    - Handlers are copied/snapshotted under lock before invocation; **no lock is ever held while invoking user callbacks**.
 2. **Bounded dispatch & ordering:**
    - Gateway reader enqueues decoded events onto a bounded dispatch queue (configurable capacity and explicit overflow policy — never silently drop without surfacing metrics/callbacks or applying backpressure).

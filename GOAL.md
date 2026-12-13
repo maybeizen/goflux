@@ -64,7 +64,7 @@ Primary references (refresh on every milestone):
 
 ## 4. Public API vision (proposed, not implemented)
 
-Keep the root package small and familiar. Prefer typed callbacks, explicit context and an error-returning constructor. A `Session` composes services; `New` does not dial or start goroutines. `Open` discovers and connects, `Close` is idempotent and cancels background work. Support REST-only usage without a Gateway connection. Provide typed `On...` event helpers or a generic top-level registration function; avoid impossible generic methods in Go. A DiscordGo-style `AddHandler` adapter is optional if type validation, ordering and unsubscription semantics are clear.
+Keep the root package small and familiar. Prefer typed callbacks, explicit context and an error-returning constructor. A `Client` (see ADR 0007) composes services; `New` does not dial or start goroutines. `Open` discovers and connects, `Close` is idempotent and cancels background work. Support REST-only usage without a Gateway connection. Provide DiscordGo-style `AddHandler` / `AddHandlerOnce` and top-level generic registration helpers sharing one underlying dispatcher.
 
 Illustrative target only (module path and exact signatures to be finalized in an ADR):
 

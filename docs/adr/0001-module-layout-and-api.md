@@ -22,7 +22,7 @@ No canonical remote repository URL or GitHub owner has been configured yet for t
    - `events/` — typed dispatch envelopes and event registry.
    - `cache/` — optional cache interface and race-safe memory cache.
    - `sharding/`, `webhook/`, `oauth2/`, `voice/`, `commands/` — added only in their respective roadmap phases.
-   - Root `goflux` package — ergonomic `Session` facade composing `discovery`, `rest`, `gateway`, `events`, and optional `cache` via functional options.
+   - Root `goflux` package — ergonomic `Client` facade (see ADR 0007) composing `discovery`, `rest`, `gateway`, `events`, and optional `cache` via functional options.
    - `internal/` (`clock`, `ratelimit`, `retry`, `transport`, `testkit`) — private implementation and deterministic offline test harnesses.
    - `tools/` (`covercheck`) — repository quality gates (excluded from shipped SDK coverage scope, separately unit-tested).
 4. **No global mutable state:** All configuration, tokens, endpoints, HTTP clients, rate limiters, caches, and loggers are per-instance. `New` performs validation only and never dials or starts goroutines. `Open(ctx)` connects; `Close(ctx)` is idempotent.
