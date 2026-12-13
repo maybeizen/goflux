@@ -1,0 +1,22 @@
+# Environment & secrets (never commit real values)
+.env
+.env.*
+!.env.example
+
+# Build, test, and coverage artifacts
+coverage.out
+coverage.html
+*.test
+*.out
+*.prof
+/bin/
+/dist/
+
+# Editor / OS / local scratch
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.tmp
