@@ -44,7 +44,7 @@ func TestParseWebhookURL(t *testing.T) {
 		"https://user:pass@fluxer.com/api/v1/webhooks/1/tok",
 		"https://fluxer.com/api/v1/webhooks/1/tok#frag",
 		"http://fluxer.com/api/v1/webhooks/1/tok",
-		"https://fluxer.com/api/v1/short",
+		"https://fluxer.com/short",
 		"https://fluxer.com/api/v1/channels/1/tok",
 		"https://fluxer.com/api/v1/webhooks/not-a-snowflake/tok",
 		"https://fluxer.com/api/v1/webhooks/0/tok",
