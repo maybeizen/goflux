@@ -969,10 +969,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Guild",
+      "sdk_method": "rest.Client.Guild / goflux.Client.Guild",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -982,10 +982,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyGuildParams, model.Guild",
+      "sdk_method": "rest.Client.GuildEdit / goflux.Client.GuildEdit",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -995,10 +995,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ListAuditLogsParams, model.AuditLog",
+      "sdk_method": "rest.Client.GuildAuditLogs / goflux.Client.GuildAuditLogs",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1008,10 +1008,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Ban",
+      "sdk_method": "rest.Client.GuildBans / goflux.Client.GuildBans",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1021,10 +1021,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Ban",
+      "sdk_method": "rest.Client.GuildBan / goflux.Client.GuildBan",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1034,10 +1034,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.CreateBanParams",
+      "sdk_method": "rest.Client.GuildBanCreate / goflux.Client.GuildBanCreate",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1047,10 +1047,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildBanDelete / goflux.Client.GuildBanDelete",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1262,10 +1262,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ListMembersParams, model.Member",
+      "sdk_method": "rest.Client.GuildMembers / GuildMembersAll",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1275,10 +1275,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.SearchMembersParams, model.MemberSearchResult",
+      "sdk_method": "rest.Client.GuildMembersSearch",
+      "test": "rest/guilds_members_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1288,10 +1288,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Member",
+      "sdk_method": "rest.Client.GuildMemberCurrent",
+      "test": "rest/guilds_members_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1301,10 +1301,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyCurrentMemberParams, model.Member",
+      "sdk_method": "rest.Client.GuildMemberCurrentEdit",
+      "test": "rest/guilds_members_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1314,10 +1314,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildMemberCurrentRoleAdd",
+      "test": "rest/roles_moderation_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1327,10 +1327,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildMemberCurrentRoleRemove",
+      "test": "rest/roles_moderation_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1340,10 +1340,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Member",
+      "sdk_method": "rest.Client.GuildMember / goflux.Client.GuildMember",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1353,10 +1353,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyMemberParams, model.Member",
+      "sdk_method": "rest.Client.GuildMemberEdit / GuildMemberTimeout",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1366,10 +1366,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildMemberDelete / goflux.Client.GuildMemberDelete",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1379,10 +1379,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildMemberRoleAdd / goflux.Client.GuildMemberRoleAdd",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1392,10 +1392,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildMemberRoleRemove / goflux.Client.GuildMemberRoleRemove",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1405,10 +1405,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Role",
+      "sdk_method": "rest.Client.GuildRoles / goflux.Client.GuildRoles",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1418,10 +1418,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.CreateRoleParams, model.Role",
+      "sdk_method": "rest.Client.GuildRoleCreate / goflux.Client.GuildRoleCreate",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1431,10 +1431,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.RolePositionUpdate",
+      "sdk_method": "rest.Client.GuildRolePositionsEdit",
+      "test": "rest/roles_moderation_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1470,10 +1470,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyRoleParams, model.Role",
+      "sdk_method": "rest.Client.GuildRoleEdit / goflux.Client.GuildRoleEdit",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1483,10 +1483,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildRoleDelete / goflux.Client.GuildRoleDelete",
+      "test": "rest/roles_moderation_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1940,10 +1940,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ListGuildsParams, model.Guild",
+      "sdk_method": "rest.Client.UserGuilds / goflux.Client.UserGuilds",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1953,10 +1953,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildLeave / goflux.Client.GuildLeave",
+      "test": "rest/guilds_members_test.go + guilds_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -2900,9 +2900,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_BAN_ADD",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildBanAdd",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2915,9 +2915,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_BAN_REMOVE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildBanRemove",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {

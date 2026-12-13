@@ -41,6 +41,7 @@ fuzz:
 	go test ./model -run='^$$' -fuzz='^FuzzSnowflake$$' -fuzztime=5s
 	go test ./model -run='^$$' -fuzz='^FuzzPermissions$$' -fuzztime=3s
 	go test ./model -run='^$$' -fuzz='^FuzzReactionEmoji$$' -fuzztime=3s
+	go test ./model -run='^$$' -fuzz='^FuzzAuditLogDecode$$' -fuzztime=3s
 	go test ./rest -run='^$$' -fuzz='^FuzzEncodeEmojiSegment$$' -fuzztime=3s
 	go test ./gateway -run='^$$' -fuzz='^FuzzDecodeEnvelope$$' -fuzztime=3s
 	go test ./gateway -run='^$$' -fuzz='^FuzzBuildGatewayURL$$' -fuzztime=3s
