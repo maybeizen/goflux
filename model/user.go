@@ -6,12 +6,12 @@ type UserFlags int32
 
 // Documented Fluxer public user flags (OpenAPI 3.1.0 PublicUserFlags).
 const (
-	UserFlagStaff                      UserFlags = 1 << 0 // 1
-	UserFlagPartner                    UserFlags = 1 << 2 // 4
-	UserFlagBugHunter                  UserFlags = 1 << 3 // 8
-	UserFlagFriendlyBot                UserFlags = 1 << 4 // 16
+	UserFlagStaff                     UserFlags = 1 << 0 // 1
+	UserFlagPartner                   UserFlags = 1 << 2 // 4
+	UserFlagBugHunter                 UserFlags = 1 << 3 // 8
+	UserFlagFriendlyBot               UserFlags = 1 << 4 // 16
 	UserFlagFriendlyBotManualApproval UserFlags = 1 << 5 // 32
-	UserFlagSpammer                    UserFlags = 1 << 6 // 64
+	UserFlagSpammer                   UserFlags = 1 << 6 // 64
 )
 
 // Has reports whether all bits in flag are set on f.
