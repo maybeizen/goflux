@@ -21,8 +21,8 @@ func TestParseWebhookURL(t *testing.T) {
 	if parsed.APIBaseURL != "https://fluxer.com/api/v1" || parsed.WebhookID != 123456789 || parsed.Token != tok {
 		t.Fatalf("unexpected parsed webhook: %+v", parsed)
 	}
-	if strings.Contains(parsed.String(), tok) || !strings.Contains(parsed.String(), "[REDACTED]") {
-		t.Fatalf("ParsedWebhookURL.String() leaked token: %s", parsed.String())
+	if strings.Contains(parsed.String(), tok) || !strings.Contains(parsed.String(), "[REDACTED]") || strings.Contains(parsed.GoString(), tok) {
+		t.Fatalf("ParsedWebhookURL formatting leaked token: %s / %#v", parsed.String(), parsed)
 	}
 
 	// Self-hosted prefix with http:// allowed explicitly, and root-level /webhooks/ path.
@@ -49,6 +49,8 @@ func TestParseWebhookURL(t *testing.T) {
 		"https://fluxer.com/api/v1/webhooks/not-a-snowflake/tok",
 		"https://fluxer.com/api/v1/webhooks/0/tok",
 		"https://fluxer.com/api/v1/webhooks/1/..",
+		"https://fluxer.com/api/v1/../../evil/webhooks/1/tok",
+		"https://fluxer.com/api%3Ffoo=bar/webhooks/1/tok",
 		"https://fluxer.com/api/v1/webhooks/%ZZ/tok",
 		"https://fluxer.com/api/v1/webhooks/1/%ZZ",
 	}
@@ -328,7 +330,8 @@ func TestWebhookManagementExecutionAndCredentialIsolation(t *testing.T) {
 		t.Fatalf("WebhookMessageDelete = %v", err)
 	}
 
-	// Transport error MUST redact webhook token from wrapped URL errors.
+	// Transport error AND cancelled-context *url.Error MUST redact webhook token (including percent-encoded form).
+	const specialTok = "wh-secret[999]"
 	closedSrv := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
 	closedURL := closedSrv.URL
 	closedSrv.Close()
@@ -339,12 +342,22 @@ func TestWebhookManagementExecutionAndCredentialIsolation(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewWebhookClient: %v", err)
 	}
-	_, execErr := failWH.WebhookExecute(ctx, 50, whTok, model.ExecuteWebhookParams{Content: "fail"})
+	_, execErr := failWH.WebhookExecute(ctx, 50, specialTok, model.ExecuteWebhookParams{Content: "fail"})
 	if execErr == nil {
 		t.Fatal("expected transport error against closed server")
 	}
-	if strings.Contains(execErr.Error(), whTok) {
+	if strings.Contains(execErr.Error(), specialTok) || strings.Contains(execErr.Error(), "wh-secret%5B999%5D") {
 		t.Fatalf("transport error leaked webhook token: %s", execErr.Error())
+	}
+
+	cancelCtx, cancel := context.WithCancel(ctx)
+	cancel()
+	_, cancelErr := whClient.WebhookExecute(cancelCtx, 50, specialTok, model.ExecuteWebhookParams{Content: "canceled"})
+	if !errors.Is(cancelErr, context.Canceled) {
+		t.Fatalf("cancelled webhook error = %v, want context.Canceled", cancelErr)
+	}
+	if strings.Contains(cancelErr.Error(), specialTok) || strings.Contains(cancelErr.Error(), "wh-secret%5B999%5D") {
+		t.Fatalf("cancelled *url.Error leaked webhook token: %s", cancelErr.Error())
 	}
 }
 

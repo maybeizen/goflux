@@ -36,6 +36,11 @@ func (p ParsedWebhookURL) String() string {
 	return fmt.Sprintf("%s/webhooks/%s/[REDACTED]", p.APIBaseURL, p.WebhookID)
 }
 
+// GoString formats ParsedWebhookURL for %#v diagnostics while redacting Token.
+func (p ParsedWebhookURL) GoString() string {
+	return p.String()
+}
+
 // ParseWebhookURL validates rawURL and extracts its normalized Fluxer
 // APIBaseURL, WebhookID, and Token. It supports both hosted and self-hosted
 // Fluxer instances and requires https:// unless allowInsecure is true.
@@ -75,6 +80,11 @@ func ParseWebhookURL(rawURL string, allowInsecure bool) (*ParsedWebhookURL, erro
 
 	prefixPath := ""
 	if n > 3 {
+		for _, seg := range segments[:n-3] {
+			if seg == "" || seg == "." || seg == ".." || strings.ContainsAny(seg, "/\\?#") || hasDisallowedTokenChar(seg) {
+				return nil, fmt.Errorf("%w: invalid prefix path segment", ErrInvalidWebhookURL)
+			}
+		}
 		prefixPath = "/" + strings.Join(segments[:n-3], "/")
 	}
 	baseRaw := fmt.Sprintf("%s://%s%s", scheme, u.Host, prefixPath)

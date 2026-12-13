@@ -1704,10 +1704,10 @@
       "tag": "Invites",
       "auth": "none_or_optional",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Invite",
+      "sdk_method": "rest.Client.Invite / goflux.Client.Invite",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {

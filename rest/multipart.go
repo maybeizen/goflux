@@ -244,7 +244,7 @@ func (c *Client) doMultipartWithAuth(
 
 		if doErr != nil {
 			if errors.Is(doErr, context.Canceled) || errors.Is(doErr, context.DeadlineExceeded) || errors.Is(doErr, discovery.ErrInsecureScheme) {
-				return doErr
+				return c.redactURLError(doErr, auth.redactSecret)
 			}
 			return fmt.Errorf("rest: %s %s: %s", method, routeTemplate, c.redactWith(doErr.Error(), auth.redactSecret))
 		}

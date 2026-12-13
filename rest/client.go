@@ -315,8 +315,21 @@ func (c *Client) redactWith(s, extraSecret string) string {
 	}
 	if extraSecret != "" {
 		out = strings.ReplaceAll(out, extraSecret, "[REDACTED]")
+		if escaped := url.PathEscape(extraSecret); escaped != extraSecret {
+			out = strings.ReplaceAll(out, escaped, "[REDACTED]")
+		}
 	}
 	return out
+}
+
+func (c *Client) redactURLError(err error, extraSecret string) error {
+	var ue *url.Error
+	if errors.As(err, &ue) {
+		cp := *ue
+		cp.URL = c.redactWith(cp.URL, extraSecret)
+		err = &cp
+	}
+	return err
 }
 
 // doJSON is the single internal request execution path used by all bot-
@@ -399,7 +412,7 @@ func (c *Client) doJSONWithAuth(
 			// Never automatically replay ambiguous transport errors (protects
 			// non-idempotent writes such as message creation and webhook execution).
 			if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, discovery.ErrInsecureScheme) {
-				return err
+				return c.redactURLError(err, auth.redactSecret)
 			}
 			return fmt.Errorf("rest: %s %s: %s", method, routeTemplate, c.redactWith(err.Error(), auth.redactSecret))
 		}

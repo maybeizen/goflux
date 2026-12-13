@@ -78,6 +78,7 @@ func NewBuilder(baseURL string, allowInsecure bool) (*Builder, error) {
 	}
 	u.Scheme = scheme
 	u.RawQuery = ""
+	u.ForceQuery = false
 	cleaned := strings.TrimRight(u.String(), "/")
 	return &Builder{baseURL: cleaned}, nil
 }
