@@ -1,19 +1,6 @@
 # GoFlux
 
-> **Unofficial** Go SDK for building [Fluxer](https://fluxer.app/) bots on the hosted Fluxer service (`https://fluxer.com`) or self-hosted Fluxer instances.
-
-GoFlux is an independent, open-source project and is **not** affiliated with, endorsed by, or officially supported by Fluxer. Other Go libraries for Fluxer exist (such as `fluxer-go`, `Gofluxer`, `Flo`, and `FluxerGo`); GoFlux aims to provide DiscordGo-inspired developer ergonomics with modular, dependency-injected Go packages and strict Fluxer wire compliance.
-
-## Current Status
-
-**Phase 0 — Foundation (Pre-Alpha / Bootstrap)**
-
-- **Module path:** `example.com/goflux` (temporary local bootstrap path; canonical remote module path pending owner confirmation before any publication).
-- **Go toolchain:** `go 1.27.5` (`toolchain go1.27.5`).
-- **Implemented production packages:**
-  - `model/` — exact 64-bit decimal-string `Snowflake`, tri-state `Optional[T]` / `Nullable[T]` patch semantics, Fluxer string-code `APIError` / `FieldError`.
-- **API Coverage:** 0 / 153 bot-applicable REST operations and 0 / 65 bot-relevant Gateway dispatch events implemented yet (Phase 1 REST core and Phase 2 Gateway are next). See [`docs/api/coverage.md`](docs/api/coverage.md) and [`docs/api/coverage.json`](docs/api/coverage.json) for the authoritative matrix.
-- **Not supported on Fluxer:** Discord slash commands / interactions / message components, Discord Gateway intents bitmasks, and Discord UDP voice.
+Go(Lang) SDK for building [Fluxer](https://fluxer.app/) bots on the hosted Fluxer service (`https://fluxer.com`) or self-hosted Fluxer instances.
 
 ## Development & Quality Gate
 

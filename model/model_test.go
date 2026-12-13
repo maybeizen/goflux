@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"example.com/goflux/model"
+	"github.com/maybeizen/goflux/model"
 )
 
 func TestParseSnowflake(t *testing.T) {

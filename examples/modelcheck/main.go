@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"log"
 
-	"example.com/goflux/model"
+	"github.com/maybeizen/goflux/model"
 )
 
 type channelPatch struct {
