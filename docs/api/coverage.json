@@ -5,12 +5,12 @@
   "openapi_sha256": "2b553951720ec30b23056e71f77a739e5ebfa82710321ecdd7d1d8e9e00dd8a6",
   "summary": {
     "rest_bot_operations": 153,
-    "rest_implemented": 29,
-    "rest_tested": 29,
+    "rest_implemented": 30,
+    "rest_tested": 30,
     "gateway_opcodes": 18,
     "gateway_bot_events": 68,
-    "gateway_implemented": 0,
-    "gateway_tested": 0
+    "gateway_implemented": 10,
+    "gateway_tested": 10
   },
   "rest_operations": [
     {
@@ -953,10 +953,13 @@
       "tag": "Gateway",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": [
+        "model.GatewayBot",
+        "model.SessionStartLimit"
+      ],
+      "sdk_method": "rest.Client.GatewayBot",
+      "test": "rest/gateway_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -2072,9 +2075,9 @@
         "d"
       ],
       "semantics": "Server event dispatch; s present except RATE_LIMITED on Identify",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.DispatchEvent",
+      "test": "gateway/client_test.go (offline WS + fakeConn)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
     },
     {
@@ -2086,9 +2089,9 @@
         "d"
       ],
       "semantics": "Client sends last processed seq (or null); prunes server replay buffer up to seq. Server sends at 90% interval if unacked.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.OpcodeHeartbeat",
+      "test": "gateway/client_test.go (offline WS + fakeConn)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
     },
     {
@@ -2101,9 +2104,9 @@
         "d.properties"
       ],
       "semantics": "Authenticate session with raw bot token (no Bot prefix), properties, optional ignored_events/flags/shard/presence. No intents.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.IdentifyData",
+      "test": "gateway/client_test.go (offline WS + fakeConn)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/commands/"
     },
     {
@@ -2115,9 +2118,9 @@
         "d.status"
       ],
       "semantics": "Update bot presence status/custom_status; 5/20s limit.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.PresenceUpdateData",
+      "test": "gateway/client_test.go (offline WS)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/commands/"
     },
     {
@@ -2157,9 +2160,9 @@
         "d.seq"
       ],
       "semantics": "Resume retained session within 60s window.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.ResumeData",
+      "test": "gateway/client_test.go (offline fakeConn)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/commands/"
     },
     {
@@ -2170,9 +2173,9 @@
         "op"
       ],
       "semantics": "Server drain notice followed by close 4000; client should reconnect and Resume.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.OpcodeReconnect",
+      "test": "gateway/client_test.go (offline fakeConn)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
     },
     {
@@ -2198,9 +2201,9 @@
         "d"
       ],
       "semantics": "Always d:false on Fluxer; socket remains open for fresh Identify.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.OpcodeInvalidSession",
+      "test": "gateway/client_test.go (offline fakeConn)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
     },
     {
@@ -2212,9 +2215,9 @@
         "d.heartbeat_interval"
       ],
       "semantics": "Sent immediately on connect; client must Identify/Resume within 1 interval.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.HelloData",
+      "test": "gateway/client_test.go (offline WS + fakeConn)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2225,9 +2228,9 @@
         "op"
       ],
       "semantics": "Acknowledges client Heartbeat.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.OpcodeHeartbeatACK",
+      "test": "gateway/client_test.go (offline WS + fakeConn)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2240,9 +2243,9 @@
         "d.message"
       ],
       "semantics": "Non-fatal voice join/update refusal; socket remains open.",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "gateway.GatewayErrorData",
+      "test": "gateway/client_test.go (offline WS)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/opcodes-and-close-codes/"
     },
     {

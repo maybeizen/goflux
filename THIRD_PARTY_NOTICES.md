@@ -2,9 +2,14 @@
 
 GoFlux is an independent, original Go implementation of the Fluxer bot protocol.
 
-## Currently Bundled / Adapted Third-Party Code
+## Direct Runtime Dependencies
 
-None in Phase 0. All production Go packages (`model/`) and repository tooling (`tools/covercheck/`) use the Go standard library only.
+- `github.com/coder/websocket` (`v1.8.16`, `ISC` license) — WebSocket transport behind `gateway.Dialer` / `gateway.Conn`
+- `github.com/klauspost/compress` (`v1.20.5`, `BSD-3-Clause` license) — continuous `zstd-stream` Gateway compression codec
+
+## Currently Bundled / Adapted Third-Party Source Code
+
+None. All production Go packages are original GoFlux implementations.
 
 ## Upstream References (Consulted for Design / Protocol Research Only)
 

@@ -42,6 +42,9 @@ fuzz:
 	go test ./model -run='^$$' -fuzz='^FuzzPermissions$$' -fuzztime=3s
 	go test ./model -run='^$$' -fuzz='^FuzzReactionEmoji$$' -fuzztime=3s
 	go test ./rest -run='^$$' -fuzz='^FuzzEncodeEmojiSegment$$' -fuzztime=3s
+	go test ./gateway -run='^$$' -fuzz='^FuzzDecodeEnvelope$$' -fuzztime=3s
+	go test ./gateway -run='^$$' -fuzz='^FuzzBuildGatewayURL$$' -fuzztime=3s
+	go test ./gateway -run='^$$' -fuzz='^FuzzZstdDecompress$$' -fuzztime=3s
 
 lint:
 	go run honnef.co/go/tools/cmd/staticcheck@$(STATICCHECK_VERSION) ./...

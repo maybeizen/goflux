@@ -4,15 +4,15 @@
 - **Target Fluxer server version:** `2026.1212.230836`
 - **OpenAPI 3.1.0 SHA-256:** `2b553951720ec30b23056e71f77a739e5ebfa82710321ecdd7d1d8e9e00dd8a6` (see `spec/manifest.json`)
 - **Machine-readable source:** [`docs/api/coverage.json`](coverage.json)
-- **Verification note:** `tested` entries are verified against offline `httptest` contract fixtures; live server testing is tracked separately.
+- **Verification note:** `tested` entries are verified against offline `httptest`/WebSocket contract fixtures; live server testing is tracked separately.
 
 ## Summary
 
 | Surface | Total Bot-Applicable | Implemented | Tested (Offline Contract) |
 | --- | ---: | ---: | ---: |
-| REST Operations | 153 | 29 | 29 |
-| Gateway Opcodes | 18 | 0 | 0 |
-| Gateway Dispatch Events | 68 | 0 | 0 |
+| REST Operations | 153 | 30 | 30 |
+| Gateway Opcodes | 18 | 10 | 10 |
+| Gateway Dispatch Events (typed Phase 2B) | 68 | 0 | 0 |
 
 Status values: `unsupported`, `unknown`, `planned`, `implemented`, `tested`.
 
@@ -97,7 +97,7 @@ Status values: `unsupported`, `unknown`, `planned`, `implemented`, `tested`.
 | `get_emoji_metadata` | `GET /v1/emojis/{emoji_id}/metadata` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `get_emoji_source` | `GET /v1/emojis/{emoji_id}/source` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `get_experiments` | `GET /v1/experiments` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
-| `get_gateway_bot` | `GET /v1/gateway/bot` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
+| `get_gateway_bot` | `GET /v1/gateway/bot` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | `model.GatewayBot`, `model.SessionStartLimit` | `rest.Client.GatewayBot` | rest/gateway_test.go (offline httptest) | `tested` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `get_guild` | `GET /v1/guilds/{guild_id}` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `update_guild` | `PATCH /v1/guilds/{guild_id}` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
 | `list_guild_audit_logs` | `GET /v1/guilds/{guild_id}/audit-logs` | `bot_token` | `fluxer-v1 (2026.1212.230836)` | — | — | — | `planned` | [spec](https://fluxer.com/api/v1/openapi.json) |
@@ -187,19 +187,19 @@ Status values: `unsupported`, `unknown`, `planned`, `implemented`, `tested`.
 
 | Op | Name | Direction | Required Fields | Semantics | Model | Test | Status | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| `0` | Dispatch | `S->C` | `op`, `t`, `d` | Server event dispatch; s present except RATE_LIMITED on Identify | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
-| `1` | Heartbeat | `C<->S` | `op`, `d` | Client sends last processed seq (or null); prunes server replay buffer up to seq. Server sends at 90% interval if unacked. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
-| `2` | Identify | `C->S` | `op`, `d.token`, `d.properties` | Authenticate session with raw bot token (no Bot prefix), properties, optional ignored_events/flags/shard/presence. No intents. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/commands/) |
-| `3` | Presence Update | `C->S` | `op`, `d.status` | Update bot presence status/custom_status; 5/20s limit. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/commands/) |
+| `0` | Dispatch | `S->C` | `op`, `t`, `d` | Server event dispatch; s present except RATE_LIMITED on Identify | `gateway.DispatchEvent` | gateway/client_test.go (offline WS + fakeConn) | `tested` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
+| `1` | Heartbeat | `C<->S` | `op`, `d` | Client sends last processed seq (or null); prunes server replay buffer up to seq. Server sends at 90% interval if unacked. | `gateway.OpcodeHeartbeat` | gateway/client_test.go (offline WS + fakeConn) | `tested` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
+| `2` | Identify | `C->S` | `op`, `d.token`, `d.properties` | Authenticate session with raw bot token (no Bot prefix), properties, optional ignored_events/flags/shard/presence. No intents. | `gateway.IdentifyData` | gateway/client_test.go (offline WS + fakeConn) | `tested` | [docs](https://docs.fluxer.com/gateway/commands/) |
+| `3` | Presence Update | `C->S` | `op`, `d.status` | Update bot presence status/custom_status; 5/20s limit. | `gateway.PresenceUpdateData` | gateway/client_test.go (offline WS) | `tested` | [docs](https://docs.fluxer.com/gateway/commands/) |
 | `4` | Voice State Update | `C->S` | `op`, `d.guild_id`, `d.channel_id` | Join/move/update/leave voice channel; supports connection_id. | — | — | `planned` | [docs](https://docs.fluxer.com/voice/) |
 | `5` | Voice Server Ping | `Reserved` | — | Reserved; sending closes connection with 4001. | — | — | `unsupported` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
-| `6` | Resume | `C->S` | `op`, `d.token`, `d.session_id`, `d.seq` | Resume retained session within 60s window. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/commands/) |
-| `7` | Reconnect | `S->C` | `op` | Server drain notice followed by close 4000; client should reconnect and Resume. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
+| `6` | Resume | `C->S` | `op`, `d.token`, `d.session_id`, `d.seq` | Resume retained session within 60s window. | `gateway.ResumeData` | gateway/client_test.go (offline fakeConn) | `tested` | [docs](https://docs.fluxer.com/gateway/commands/) |
+| `7` | Reconnect | `S->C` | `op` | Server drain notice followed by close 4000; client should reconnect and Resume. | `gateway.OpcodeReconnect` | gateway/client_test.go (offline fakeConn) | `tested` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
 | `8` | Request Guild Members | `C->S` | `op`, `d.guild_id` | Request member chunks -> GUILD_MEMBERS_CHUNK. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/commands/) |
-| `9` | Invalid Session | `S->C` | `op`, `d` | Always d:false on Fluxer; socket remains open for fresh Identify. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
-| `10` | Hello | `S->C` | `op`, `d.heartbeat_interval` | Sent immediately on connect; client must Identify/Resume within 1 interval. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `11` | Heartbeat ACK | `S->C` | `op` | Acknowledges client Heartbeat. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/overview/) |
-| `12` | Gateway Error | `S->C` | `op`, `d.code`, `d.message` | Non-fatal voice join/update refusal; socket remains open. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
+| `9` | Invalid Session | `S->C` | `op`, `d` | Always d:false on Fluxer; socket remains open for fresh Identify. | `gateway.OpcodeInvalidSession` | gateway/client_test.go (offline fakeConn) | `tested` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
+| `10` | Hello | `S->C` | `op`, `d.heartbeat_interval` | Sent immediately on connect; client must Identify/Resume within 1 interval. | `gateway.HelloData` | gateway/client_test.go (offline WS + fakeConn) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `11` | Heartbeat ACK | `S->C` | `op` | Acknowledges client Heartbeat. | `gateway.OpcodeHeartbeatACK` | gateway/client_test.go (offline WS + fakeConn) | `tested` | [docs](https://docs.fluxer.com/gateway/overview/) |
+| `12` | Gateway Error | `S->C` | `op`, `d.code`, `d.message` | Non-fatal voice join/update refusal; socket remains open. | `gateway.GatewayErrorData` | gateway/client_test.go (offline WS) | `tested` | [docs](https://docs.fluxer.com/gateway/opcodes-and-close-codes/) |
 | `13` | Voice Signal | `C->S` | `op`, `d` | P2P voice signaling payload. | — | — | `unsupported` | [docs](https://docs.fluxer.com/voice/) |
 | `14` | Lazy Request | `C->S` | `op`, `d.guild_id` | Guild/channel/presence/stage subscriptions. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/commands/) |
 | `15` | Request Guild Counts | `C->S` | `op`, `d` | Requests guild counts -> GUILD_COUNTS_UPDATE. | — | — | `planned` | [docs](https://docs.fluxer.com/gateway/commands/) |
