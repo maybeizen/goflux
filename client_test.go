@@ -436,10 +436,17 @@ func TestClientLifecycleDiscoveryEventsAndErrors(t *testing.T) {
 	conn1.pushErr(&gateway.CloseError{Code: gateway.CloseInvalidSequence, Reason: "bad seq"})
 	<-invalidCh
 	<-reconnCh
-	d := <-clk.WaitNotifications()
-	clk.Advance(d)
 
-	resumedConn := <-connectedCh
+	var resumedConn *events.Connected
+	for resumedConn == nil {
+		select {
+		case resumedConn = <-connectedCh:
+		case d := <-clk.WaitNotifications():
+			if d <= time.Second {
+				clk.Advance(d)
+			}
+		}
+	}
 	if !resumedConn.Resumed {
 		t.Fatalf("expected Resumed=true on reconnect, got %+v", resumedConn)
 	}
@@ -592,4 +599,79 @@ func TestClientOpenErrorPathsAndBackpressureDrop(t *testing.T) {
 	}
 	close(release)
 	_ = c5.Close()
+}
+
+func TestClientPeerReviewRegressionFixes(t *testing.T) {
+	// 1. In-session non-disconnect Gateway error keeps IsReady() == true and
+	// does not emit Disconnected or Reconnecting.
+	fc := newStubConn()
+	fc.push(`{"op":10,"d":{"heartbeat_interval":60000}}`)
+	fc.push(`{"op":0,"t":"READY","s":1,"d":{"v":1,"user":{"id":"1","username":"b"},"session_id":"s"}}`)
+
+	errCh := make(chan error, 4)
+	var discCount atomic.Int32
+	c1, err := goflux.New("tok",
+		goflux.WithGatewayURL("wss://gateway.fluxer.com"),
+		goflux.WithClock(testkit.NewFakeClock(time.Unix(0, 0))),
+		goflux.WithErrorHandler(func(err error) {
+			select {
+			case errCh <- err:
+			default:
+			}
+		}),
+		goflux.WithDialer(dialFn(func(_ context.Context, _ string) (gateway.Conn, error) {
+			return fc, nil
+		})),
+	)
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	goflux.AddHandler(c1, func(_ *goflux.Client, _ *events.Disconnected) {
+		discCount.Add(1)
+	})
+	if err := c1.Open(context.Background()); err != nil {
+		t.Fatalf("Open: %v", err)
+	}
+	// Send malformed envelope (non-disconnect in-session error).
+	fc.push(`{not-json`)
+	<-errCh
+	if !c1.IsReady() {
+		t.Fatal("expected IsReady() to remain true after non-disconnect in-session error")
+	}
+	if discCount.Load() != 0 {
+		t.Fatalf("unexpected Disconnected event count = %d", discCount.Load())
+	}
+	_ = c1.Close()
+
+	// 2. Concurrent Close while Open is blocked in GatewayBot returns context.Canceled cleanly.
+	gwBotEntered := make(chan struct{})
+	gwBotRelease := make(chan struct{})
+	slowSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		close(gwBotEntered)
+		<-gwBotRelease
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"url":"wss://gateway.fluxer.com","shards":1}`))
+	}))
+	defer slowSrv.Close()
+
+	c2, err := goflux.New("tok",
+		goflux.WithAPIBaseURL(slowSrv.URL+"/v1"),
+		goflux.WithAllowInsecure(true),
+		goflux.WithHTTPClient(slowSrv.Client()),
+	)
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	openErrCh := make(chan error, 1)
+	go func() {
+		openErrCh <- c2.Open(context.Background())
+	}()
+	<-gwBotEntered
+	if err := c2.Close(); err != nil {
+		t.Fatalf("concurrent Close: %v", err)
+	}
+	close(gwBotRelease)
+	if err := <-openErrCh; !errors.Is(err, context.Canceled) {
+		t.Fatalf("Open interrupted by Close = %v, want context.Canceled", err)
+	}
 }

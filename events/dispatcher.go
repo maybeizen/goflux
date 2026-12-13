@@ -202,23 +202,33 @@ func (d *Dispatcher) Add(targetType reflect.Type, fn HandlerFunc, once bool) fun
 	}
 }
 
+var eventIface = reflect.TypeFor[Event]()
+
 // AddHandler registers a persistent strongly typed handler for event type E.
+// Registering E = Event subscribes to all events.
 func AddHandler[E Event](d *Dispatcher, fn func(context.Context, E)) func() {
 	if fn == nil {
 		return func() {}
 	}
 	target := reflect.TypeFor[E]()
+	if target == eventIface {
+		target = nil
+	}
 	return d.Add(target, func(ctx context.Context, ev Event) {
 		fn(ctx, ev.(E))
 	}, false)
 }
 
 // AddHandlerOnce registers a one-time strongly typed handler for event type E.
+// Registering E = Event subscribes to the next event of any type.
 func AddHandlerOnce[E Event](d *Dispatcher, fn func(context.Context, E)) func() {
 	if fn == nil {
 		return func() {}
 	}
 	target := reflect.TypeFor[E]()
+	if target == eventIface {
+		target = nil
+	}
 	return d.Add(target, func(ctx context.Context, ev Event) {
 		fn(ctx, ev.(E))
 	}, true)
@@ -234,17 +244,18 @@ func (d *Dispatcher) Enqueue(ctx context.Context, ev Event) error {
 		d.stateMu.RUnlock()
 		return ErrDispatcherClosed
 	}
-	stopCh := d.stopCh
-	d.stateMu.RUnlock()
-
 	if d.cfg.Backpressure == BackpressureDropNewest {
 		select {
 		case d.queue <- ev:
+			d.stateMu.RUnlock()
 			return nil
 		default:
+			d.stateMu.RUnlock()
 			return ErrQueueFull
 		}
 	}
+	stopCh := d.stopCh
+	d.stateMu.RUnlock()
 
 	select {
 	case <-stopCh:

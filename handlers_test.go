@@ -15,11 +15,13 @@ func TestHandlerValidation(t *testing.T) {
 		t.Fatalf("New: %v", err)
 	}
 
+	var typedNil func(*goflux.Client, *events.Ready)
 	invalid := []struct {
 		name string
 		fn   any
 	}{
 		{"nil", nil},
+		{"typed nil func", typedNil},
 		{"not a func", "hello"},
 		{"returns value", func(*goflux.Client, *events.Ready) error { return nil }},
 		{"wrong arity 1", func(*goflux.Client) {}},

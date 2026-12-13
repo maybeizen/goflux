@@ -30,7 +30,10 @@ type Client struct {
 	botUser     *model.User
 	terminalErr error
 	doneCh      chan struct{}
+	closeDone   func()
 	watchDone   chan struct{}
+	closeCtx    context.Context
+	closeCancel context.CancelFunc
 }
 
 // New validates token and opts and returns an idle *Client. New performs no
@@ -168,6 +171,9 @@ func (c *Client) Done() <-chan struct{} {
 // Open resolves instance/Gateway endpoints as needed, starts the bounded event
 // dispatcher, and connects to the Fluxer Gateway, blocking until initial READY
 // is received, a fatal error occurs, or ctx is cancelled.
+//
+// A Client has a single lifecycle: once Close has been called or Open fails
+// after starting the dispatcher, create a new Client via New.
 func (c *Client) Open(ctx context.Context) error {
 	c.mu.Lock()
 	if c.open {
@@ -175,13 +181,20 @@ func (c *Client) Open(ctx context.Context) error {
 		return ErrAlreadyOpen
 	}
 	doneCh := make(chan struct{})
+	var doneOnce sync.Once
+	closeDone := func() { doneOnce.Do(func() { close(doneCh) }) }
+	closeCtx, closeCancel := context.WithCancel(context.Background())
 	c.open = true
 	c.doneCh = doneCh
+	c.closeDone = closeDone
+	c.closeCtx = closeCtx
+	c.closeCancel = closeCancel
 	c.terminalErr = nil
 	rc := c.rest
 	c.mu.Unlock()
 
 	cleanupFailure := func() {
+		closeCancel()
 		shutCtx, cancel := context.WithTimeout(context.Background(), c.cfg.ShutdownTimeout)
 		_ = c.dispatcher.Shutdown(shutCtx)
 		cancel()
@@ -189,7 +202,7 @@ func (c *Client) Open(ctx context.Context) error {
 		c.open = false
 		c.ready = false
 		c.gw = nil
-		close(doneCh)
+		closeDone()
 		c.mu.Unlock()
 	}
 
@@ -270,6 +283,11 @@ func (c *Client) Open(ctx context.Context) error {
 	}
 
 	c.mu.Lock()
+	if !c.open {
+		c.mu.Unlock()
+		closeDone()
+		return context.Canceled
+	}
 	c.gw = gw
 	c.mu.Unlock()
 
@@ -280,6 +298,7 @@ func (c *Client) Open(ctx context.Context) error {
 
 	watchDone := make(chan struct{})
 	c.mu.Lock()
+	c.ready = true
 	c.watchDone = watchDone
 	c.mu.Unlock()
 
@@ -288,7 +307,7 @@ func (c *Client) Open(ctx context.Context) error {
 		<-gw.Done()
 		c.mu.Lock()
 		c.ready = false
-		close(doneCh)
+		closeDone()
 		c.mu.Unlock()
 	}()
 
@@ -298,6 +317,9 @@ func (c *Client) Open(ctx context.Context) error {
 // Close gracefully terminates the Gateway connection, emits a local
 // *events.ClientClosed notification, and drains queued event handlers within
 // ShutdownTimeout. Close is idempotent.
+//
+// Do not call Close synchronously from inside an event handler callback;
+// cancel the parent context or invoke Close from another goroutine instead.
 func (c *Client) Close() error {
 	c.mu.Lock()
 	if !c.open {
@@ -306,9 +328,15 @@ func (c *Client) Close() error {
 	}
 	gw := c.gw
 	watchDone := c.watchDone
+	closeCancel := c.closeCancel
+	closeDone := c.closeDone
 	c.open = false
 	c.ready = false
 	c.mu.Unlock()
+
+	// Cancel closeCtx before closing the Gateway so any in-flight
+	// handleGatewayError enqueue under backpressure unblocks immediately.
+	closeCancel()
 
 	if gw != nil {
 		_ = gw.Close()
@@ -316,6 +344,7 @@ func (c *Client) Close() error {
 	if watchDone != nil {
 		<-watchDone
 	}
+	closeDone()
 
 	shutCtx, cancel := context.WithTimeout(context.Background(), c.cfg.ShutdownTimeout)
 	defer cancel()
@@ -368,42 +397,47 @@ func (c *Client) handleGatewayDispatch(ctx context.Context, d gateway.DispatchEv
 }
 
 func (c *Client) handleGatewayError(err error) {
-	var gen uint64
+	var (
+		gen   uint64
+		state gateway.State
+	)
 	c.mu.RLock()
 	gw := c.gw
+	closeCtx := c.closeCtx
 	c.mu.RUnlock()
 	if gw != nil {
-		gen = gw.Snapshot().Generation
+		snap := gw.Snapshot()
+		gen = snap.Generation
+		state = snap.State
 	}
 
 	var closeErr *gateway.CloseError
 	isFatal := errors.Is(err, gateway.ErrMaxReconnectAttempts) ||
 		(errors.As(err, &closeErr) && gateway.ClassifyCloseCode(closeErr.Code) == gateway.ActionFatal)
 
-	c.mu.Lock()
-	c.ready = false
 	if isFatal {
+		c.mu.Lock()
+		c.ready = false
 		c.terminalErr = err
-	}
-	c.mu.Unlock()
-
-	bg := context.Background()
-	if isFatal {
-		c.enqueue(bg, &events.Disconnected{Generation: gen, Err: err})
-		c.enqueue(bg, &events.TerminalError{Err: err})
-	} else {
+		c.mu.Unlock()
+		c.enqueue(closeCtx, &events.Disconnected{Generation: gen, Err: err})
+		c.enqueue(closeCtx, &events.TerminalError{Err: err})
+	} else if state != gateway.StateReady {
+		c.mu.Lock()
+		c.ready = false
+		c.mu.Unlock()
 		if closeErr != nil && gateway.ClassifyCloseCode(closeErr.Code) == gateway.ActionReidentify {
-			c.enqueue(bg, &events.SessionInvalidated{Generation: gen})
+			c.enqueue(closeCtx, &events.SessionInvalidated{Generation: gen})
 		}
-		c.enqueue(bg, &events.Disconnected{Generation: gen, Err: err})
-		c.enqueue(bg, &events.Reconnecting{Generation: gen, Err: err})
+		c.enqueue(closeCtx, &events.Disconnected{Generation: gen, Err: err})
+		c.enqueue(closeCtx, &events.Reconnecting{Generation: gen, Err: err})
 	}
 
 	c.reportError(err)
 }
 
 func (c *Client) enqueue(ctx context.Context, ev events.Event) {
-	if err := c.dispatcher.Enqueue(ctx, ev); err != nil && !errors.Is(err, events.ErrDispatcherClosed) {
+	if err := c.dispatcher.Enqueue(ctx, ev); err != nil && !errors.Is(err, events.ErrDispatcherClosed) && !errors.Is(err, context.Canceled) {
 		c.reportError(err)
 	}
 }

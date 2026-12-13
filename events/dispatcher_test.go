@@ -33,14 +33,18 @@ func TestDispatcherOrderingAndTypedHandlers(t *testing.T) {
 		got = append(got, e.Content)
 		mu.Unlock()
 	})
-	removeWildcard := d.Add(nil, func(_ context.Context, ev Event) {
+	removeWildcard := AddHandler(d, func(_ context.Context, ev Event) {
 		mu.Lock()
 		wildcards++
 		if wildcards == 3 {
 			close(done)
 		}
 		mu.Unlock()
-	}, false)
+	})
+	var onceWildcard atomic.Int32
+	AddHandlerOnce(d, func(_ context.Context, _ Event) {
+		onceWildcard.Add(1)
+	})
 
 	// Nil handlers return safe no-op removers.
 	d.Add(nil, nil, false)()

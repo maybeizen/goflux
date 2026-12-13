@@ -72,8 +72,8 @@ func (c *Client) registerDynamic(fn any, once bool) (func(), error) {
 	}
 	rv := reflect.ValueOf(fn)
 	rt := rv.Type()
-	if rt.Kind() != reflect.Func || rt.NumOut() != 0 {
-		return nil, fmt.Errorf("%w: expected func with no return values, got %T", ErrInvalidHandler, fn)
+	if rt.Kind() != reflect.Func || rv.IsNil() || rt.NumOut() != 0 {
+		return nil, fmt.Errorf("%w: expected non-nil func with no return values, got %T", ErrInvalidHandler, fn)
 	}
 
 	var (

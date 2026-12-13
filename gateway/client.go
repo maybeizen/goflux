@@ -287,8 +287,8 @@ func (c *Client) runSupervisor(
 			return
 		}
 
-		c.reportError(err)
 		c.state.setState(StateReconnecting)
+		c.reportError(err)
 		delay := c.cfg.ReconnectPolicy.delayForAttempt(attempt)
 		if sleepErr := c.cfg.Clock.Sleep(runCtx, delay); sleepErr != nil {
 			signalInitial(sleepErr)
