@@ -862,10 +862,10 @@
       "tag": "Webhooks",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Webhook",
+      "sdk_method": "rest.Client.ChannelWebhooks / goflux.Client.ChannelWebhooks",
+      "test": "rest/webhooks_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -875,10 +875,10 @@
       "tag": "Webhooks",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.CreateWebhookParams, model.Webhook",
+      "sdk_method": "rest.Client.WebhookCreate / goflux.Client.WebhookCreate",
+      "test": "rest/webhooks_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -914,10 +914,10 @@
       "tag": "Emojis",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.GuildEmojiMetadata",
+      "sdk_method": "rest.Client.EmojiMetadata",
+      "test": "rest/community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1171,10 +1171,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.GuildEmoji",
+      "sdk_method": "rest.Client.GuildEmojis / goflux.Client.GuildEmojis",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1184,10 +1184,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.CreateGuildEmojiParams, model.GuildEmoji",
+      "sdk_method": "rest.Client.GuildEmojiCreate / goflux.Client.GuildEmojiCreate",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1223,10 +1223,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyGuildEmojiParams, model.GuildEmoji",
+      "sdk_method": "rest.Client.GuildEmojiEdit / goflux.Client.GuildEmojiEdit",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1236,10 +1236,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildEmojiDelete / goflux.Client.GuildEmojiDelete",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1249,10 +1249,10 @@
       "tag": "Invites",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Invite",
+      "sdk_method": "rest.Client.GuildInvites / goflux.Client.GuildInvites",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1509,10 +1509,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.GuildSticker",
+      "sdk_method": "rest.Client.GuildStickers / goflux.Client.GuildStickers",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1522,10 +1522,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.CreateGuildStickerParams, model.GuildSticker",
+      "sdk_method": "rest.Client.GuildStickerCreate / goflux.Client.GuildStickerCreate",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1561,10 +1561,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyGuildStickerParams, model.GuildSticker",
+      "sdk_method": "rest.Client.GuildStickerEdit / goflux.Client.GuildStickerEdit",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1574,10 +1574,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.GuildStickerDelete / goflux.Client.GuildStickerDelete",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1613,10 +1613,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.VanityURL",
+      "sdk_method": "rest.Client.GuildVanityURL",
+      "test": "rest/community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1626,10 +1626,10 @@
       "tag": "Guilds",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyVanityURLParams, model.VanityURL",
+      "sdk_method": "rest.Client.GuildVanityURLEdit",
+      "test": "rest/community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1691,10 +1691,10 @@
       "tag": "Webhooks",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Webhook",
+      "sdk_method": "rest.Client.GuildWebhooks / goflux.Client.GuildWebhooks",
+      "test": "rest/webhooks_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1730,10 +1730,10 @@
       "tag": "Invites",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.InviteDelete / goflux.Client.InviteDelete",
+      "test": "rest/community_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -1834,10 +1834,10 @@
       "tag": "Stickers",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.GuildStickerMetadata",
+      "sdk_method": "rest.Client.StickerMetadata",
+      "test": "rest/community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -2031,10 +2031,10 @@
       "tag": "Webhooks",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.Webhook",
+      "sdk_method": "rest.Client.Webhook / goflux.Client.Webhook",
+      "test": "rest/webhooks_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -2044,10 +2044,10 @@
       "tag": "Webhooks",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "model.ModifyWebhookParams, model.Webhook",
+      "sdk_method": "rest.Client.WebhookEdit / goflux.Client.WebhookEdit",
+      "test": "rest/webhooks_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     },
     {
@@ -2057,10 +2057,10 @@
       "tag": "Webhooks",
       "auth": "bot_token",
       "capability_version": "fluxer-v1 (2026.1212.230836)",
-      "models": [],
-      "sdk_method": "",
-      "test": "",
-      "status": "planned",
+      "models": "\u2014",
+      "sdk_method": "rest.Client.WebhookDelete / goflux.Client.WebhookDelete",
+      "test": "rest/webhooks_test.go + community_test.go (offline httptest)",
+      "status": "tested",
       "source": "https://fluxer.com/api/v1/openapi.json"
     }
   ],
@@ -2525,9 +2525,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_EMOJIS_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildEmojisUpdate",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2540,9 +2540,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event GUILD_STICKERS_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.GuildStickersUpdate",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2645,9 +2645,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event WEBHOOKS_UPDATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.WebhooksUpdate",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2660,9 +2660,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event INVITE_CREATE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.InviteCreate",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
@@ -2675,9 +2675,9 @@
         "d"
       ],
       "semantics": "Fluxer Gateway dispatch event INVITE_DELETE",
-      "model": "",
-      "test": "",
-      "status": "planned",
+      "model": "events.InviteDelete",
+      "test": "events/models_registry_test.go (offline)",
+      "status": "tested",
       "source": "https://docs.fluxer.com/gateway/overview/"
     },
     {
